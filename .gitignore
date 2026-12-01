@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.gradio/
+checkpoints/
+*_audit*.jsonl
+audit_log.jsonl
+*.tar.gz
+*.zip
+.DS_Store
+Thumbs.db

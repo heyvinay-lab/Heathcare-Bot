@@ -1,0 +1,9 @@
+torch>=2.1.0
+transformers>=4.45.0
+peft>=0.13.0
+accelerate>=0.34.0
+safetensors>=0.4.0
+gradio>=4.44.0
+datasets>=3.0.0
+textstat>=0.7.4
+matplotlib>=3.8.0
