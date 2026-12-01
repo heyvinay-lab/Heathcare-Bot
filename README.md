@@ -32,7 +32,7 @@ Heathcare-Bot/
 ├── train.py                         # 4-bit NF4 QLoRA fine-tuning (r=16, alpha=32) + loss curve export
 ├── benchmark.py                     # 3 baselines + 4-bit/FP16 eval + 25 red-team prompts + CPU benchmark
 ├── demo.py                          # Offline CLI & live interview prompt runner (CUDA / MPS / CPU)
-├── app.py                           # Interactive Gradio web UI (local & --share cloud launch)
+├── demo.py                           # Interactive Gradio web UI (local & --share cloud launch)
 ├── notebook_demo.ipynb              # Universal 1-click notebook for Google Colab & Kaggle
 ├── indian_clinical_100.jsonl        # 100-item Indian clinical abbreviation benchmark (0% train overlap)
 ├── INDIAN_TESTSET_LABELING_NOTES.md # Provenance, labeling rules & item-by-item reference table
@@ -71,7 +71,7 @@ python setup_env.py --download-model
 # 5. Run strictly offline CLI demo or Gradio web UI
 python demo.py --offline --presets
 python demo.py --offline --prompt "Tab. Metformin 500mg BD PC for 30 days."
-python app.py --offline
+python demo.py --offline
 ```
 
 ### Run on Google Colab or Kaggle

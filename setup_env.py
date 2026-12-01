@@ -219,7 +219,7 @@ def main():
         print("STATUS: READY! Next commands:", flush=True)
         print("  1. python guard.py             # Run fast safety unit tests (<1s)", flush=True)
         print("  2. python demo.py --offline    # Run offline CLI / custom prompt demo", flush=True)
-        print("  3. python app.py               # Launch interactive Gradio web UI", flush=True)
+        print("  3. python demo.py               # Launch interactive Gradio web UI", flush=True)
     else:
         print("STATUS: ACTION NEEDED", flush=True)
         if missing_pkgs:
