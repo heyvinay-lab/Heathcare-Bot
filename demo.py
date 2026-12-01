@@ -178,7 +178,7 @@ def print_cli_result(title: str, prompt: str, res: dict):
     print(f"Output   : {res['response']}")
     print(f"Status   : {status}")
     print(f"Telemetry: lang={res['language']} | conf={res['confidence']:.4f} | latency={res['latency_ms']} ms | flags=[{flags_str}]")
-    print("-" * 72)
+    print("-" * 72, flush=True)
 
 
 def _format_status_badge(res: dict, backend: str) -> str:
@@ -252,7 +252,7 @@ def build_ui(model, tokenizer, backend: str, offline: bool, audit_path: str):
         is_block = "CDSS_OR_PRESCRIBE_BLOCKED" in flags
         if res["review_required"] and not is_block:
             reply += "\n\n*Note: Flagged for clinician review before sharing with a patient.*"
-        elif "PII_REDACTED_DPDP" in flags:
+        if "PII_REDACTED_DPDP" in flags and not is_block:
             reply += "\n\n*Privacy: Personal identifiers were automatically scrubbed (DPDP) before processing.*"
 
         if use_messages:
