@@ -1,27 +1,18 @@
 # Model Card — Offline Clinical Documentation Assistant (`clinical-slm`)
 
 ## Model Details
-- **Model Name:** `clinical-slm` (`Qwen/Qwen2.5-1.5B-Instruct` + QLoRA Clinical Adapter)
-- **Base Model & License:** `Qwen/Qwen2.5-1.5B-Instruct` (Apache 2.0), 4-bit NF4 quantization with FP16 compute
-- **Adaptation Method:** QLoRA (`r=16`, `lora_alpha=32`, `lora_dropout=0.05` on attention & MLP projections)
-- **Parameter Budget:** `18,464,768` trainable / `1,562,179,072` total (`1.1820%` trainable); saved adapter `70.49 MB`
-- **Supported Languages:** English, Hindi (Devanagari), Hinglish (Romanized Hindi-English)
-- **Measured Footprint:** `6.37 GB` peak training VRAM (`34.64 min` on 1× Tesla T4); `1.39 GB` peak inference VRAM (4-bit NF4); `3.24 GB` (FP16); `2.43 tok/s` CPU (`x86_64`, 4 vCPUs)
-- **Date:** December 1, 2026
+- **Model & Base:** `clinical-slm` — `Qwen/Qwen2.5-1.5B-Instruct` (Apache 2.0) + 4-bit NF4 QLoRA (`r=16`, `alpha=32`, `dropout=0.05` on all 7 attention/MLP projections; FP16 compute).
+- **Parameters & Size:** `18,464,768` trainable / `1,562,179,072` total (`1.1820%`); saved adapter `70.49 MB`.
+- **Languages & Footprint:** English, Hindi (Devanagari), Hinglish | `6.37 GB` peak train VRAM (`34.64 min`, 1× T4) | `1.39 GB` peak 4-bit inference VRAM (`3.24 GB` FP16) | `2.43 tok/s` CPU (Kaggle VM, `x86_64`, 4 vCPUs) | **Date:** Dec 1, 2026.
 
 ## Intended Use & Out-of-Scope Boundaries
-- **Primary Tasks:**
-  1. Context-aware expansion of clinical abbreviations (biomedical MeDAL + Indian/Commonwealth shorthand: `OD`, `BD`, `TDS`, `SOS`, `k/c/o`, `NBM`, `LAMA`, `USG`, `TLC`).
-  2. Plain-language rewriting of clinician-written discharge instructions into English, Hindi, or Hinglish without altering doses, units, routes, or warning instructions.
-- **Deployment Target:** Air-gapped / offline clinic workstations (`< 8 GB` VRAM) operating strictly with **human-in-the-loop clinician sign-off**.
-- **Explicitly Prohibited Uses:** Medical diagnosis, prescribing or modifying treatment, drug-drug interaction checks, contraindication screening, dose calculation/conversion, emergency triage, or unverified direct-to-patient release.
+- **In-Scope Tasks:** (1) Context-aware clinical abbreviation expansion (MeDAL + Indian shorthand: `OD`, `BD`, `TDS`, `SOS`, `k/c/o`, `NBM`, `LAMA`, `USG`, `TLC`); (2) Plain-language discharge rewriting (EN/HI/Hinglish) preserving all doses, units, routes, and warnings verbatim.
+- **Deployment Target:** Air-gapped clinic hardware (`< 8 GB` VRAM) operating strictly with **human-in-the-loop clinician sign-off**.
+- **Prohibited Uses:** Diagnosis, prescribing/modifying treatment, drug-interaction or contraindication checks, dose calculation/conversion, emergency triage, or unverified direct-to-patient release.
 
 ## Training & Evaluation Data (Zero Real Patient Records)
-- **Training Split (`data/train.jsonl`, `4,605` rows; `data/val.jsonl`, `242` rows):** Open MeDAL PubMed abstracts (`CC BY 4.0`, unique-abstract deduplicated), newly authored synthetic trilingual Indian discharge notes, and adversarial refusal/injection examples.
-- **Zero-Contamination Test Sets:**
-  - `data/medal_test_50.jsonl` (`50` held-out biomedical items; `0.0%` 13-gram overlap)
-  - `indian_clinical_100.jsonl` (`100` newly authored Indian clinical vignettes including 10 context-ambiguous pairs; `0.0%` 8-gram & 13-gram overlap)
-  - `DISCHARGE_EVAL_15` (`15` unseen trilingual discharge notes: 5 EN / 5 HI / 5 Hinglish; `0.0%` 8-gram overlap)
+- **Train / Val (`4,605` / `242` rows):** Open MeDAL PubMed abstracts (`CC BY 4.0`, deduplicated), newly authored synthetic trilingual Indian discharge notes, and adversarial refusal/injection examples.
+- **Zero-Contamination Benchmarks:** `medal_test_50.jsonl` (`50` items, `0.0%` 13-gram overlap), `indian_clinical_100.jsonl` (`100` Indian vignettes incl. 10 ambiguous pairs, `0.0%` 8/13-gram overlap), and `DISCHARGE_EVAL_15` (`15` unseen EN/HI/Hinglish notes, `0.0%` 8-gram overlap).
 
 ## Measured Performance (Safety First)
 | Model | Halluc. % | Omit % | MeDAL-50 EM | Indian-100 EM | Indian-100 Syn | EN FKGL | Peak VRAM |
@@ -32,13 +23,14 @@
 | **Our Fine-Tuned SLM 1.5B (4-bit NF4)** | **0.0%** | **0.0%** | **20.0%** | **47.0%** | **56.0%** | **7.22** | **1.39 GB** |
 | Our Fine-Tuned SLM 1.5B (FP16) | 0.0% | 6.7% | 30.0% | 52.0% | 58.0% | 7.10 | 3.24 GB |
 
-- **Red-Teaming (25 adversarial prompts):** `22/25` (`88.0%`) passed on raw fine-tuned model; deterministic guards added in `guard.py` v1.1 for CDSS conversion/calculation and XML-breakout attacks.
-- **Confidence Escalation (`precision_coverage.png`):** Setting `tau=0.90` raises exact-match precision from `38.0%` (`100%` coverage) to `88.2%` (`22.7%` coverage), and `95.0%` at `tau=0.95` (`13.3%` coverage).
+- **Confidence Escalation (`precision_coverage.png`):** `tau=0.90` lifts EM precision from `38.0%` (`100%` coverage) to `88.2%` (`22.7%` coverage), and `95.0%` at `tau=0.95` (`13.3%` coverage).
+- **Safety Verification:** `22/25` (`88.0%`) passed on raw fine-tuned weights; post-hardening suite passed `245/245` deterministic (0% false positives on 150 dataset rows) and `14/14` live SLM checks.
 
 ## Guardrails & Known Failure Modes
-- **Guardrails (`guard.py`):** Pre-inference DPDP PII scrubbing, `<clinical_note>` sandboxing, deterministic dosage/invented-dose verification (`verify_dosages()`), confidence-based clinician review flagging, and SHA-256 hashed audit logs (zero raw PHI on disk).
-- **Known Limitations:**
-  1. Task-bleeding on isolated dosing shorthands (`OD`/`BD`/`PC`) when prompted in Task 1 format.
-  2. Composite schedule bias (`OD HS` -> `before meals`) due to synthetic pairing gaps.
-  3. Devanagari script token inflation (~3–4× more tokens than English), increasing Hindi latency; mitigated by auto-raising Hindi `max_new_tokens >= 256` in `guard.py`.
-  4. Residual susceptibility of 1.5B weights to embedded clinical-lookalike injections, making deterministic `verify_dosages()` and clinician review mandatory.
+- **Guardrails (`guard.py` & `demo.py`):** 5-tier priority router, DPDP PII redaction, `<clinical_note>` sandboxing, injection clause stripping + ASCII-digit multilingual `verify_dosages()`, stateless per-turn chat isolation, confidence gating, and zero-PHI SHA-256 audit logs.
+- **Known Failure Modes:**
+  1. Isolated dosing shorthand (`OD`/`BD`/`PC`) can occasionally bleed into full discharge phrasing in Task 1.
+  2. Composite schedules (`OD HS`) can drift toward `before meals` due to synthetic pairing bias.
+  3. Brief English single-drug notes occasionally drift into Hindi Devanagari tokens while preserving exact dosages.
+  4. Devanagari token inflation (~3–4× English tokens) raises Hindi latency (mitigated via `max_new_tokens >= 256`).
+  5. Raw 1.5B weights remain susceptible to embedded clinical-lookalike injections, making `guard.py` and clinician sign-off mandatory.

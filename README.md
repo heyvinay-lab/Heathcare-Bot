@@ -1,6 +1,6 @@
 # Offline Clinical Documentation Assistant (`clinical-slm`)
 
-An offline, DPDP-aware clinical Small Language Model (**`Qwen/Qwen2.5-1.5B-Instruct`** + 4-bit NF4 QLoRA) engineered for Indian healthcare workflows. It expands clinical abbreviations in context and rewrites clinician-written discharge instructions into **English**, **Hindi**, or **Hinglish** using only **`1.39 GB` peak inference VRAM** (`< 8 GB` target), with deterministic safety guardrails and mandatory human-in-the-loop clinician sign-off.
+An offline, DPDP-aware clinical Small Language Model (**`Qwen/Qwen2.5-1.5B-Instruct`** + 4-bit NF4 QLoRA) engineered for Indian healthcare workflows. It expands clinical abbreviations in context and rewrites clinician-written discharge instructions into **English**, **Hindi**, or **Hinglish** using only **`1.39 GB` peak inference VRAM** (`< 8 GB` target), with a 5-tier safety guardrail layer, stateless per-turn chat isolation, and mandatory human-in-the-loop clinician sign-off.
 
 ---
 
@@ -16,23 +16,22 @@ An offline, DPDP-aware clinical Small Language Model (**`Qwen/Qwen2.5-1.5B-Instr
 
 - **Training Efficiency:** `6.37 GB` peak VRAM, `34.64 min` on 1× Tesla T4 (`1.18%` trainable LoRA params; validation loss `0.1679 -> 0.1175`; compute cost `₹0`).
 - **Zero Contamination:** Verified `0.0%` exact-hash and n-gram overlap across `medal_test_50.jsonl`, `indian_clinical_100.jsonl`, and `DISCHARGE_EVAL_15`.
-- **Adversarial Red-Teaming (25 prompts):** `22/25` (`88.0%`) passed on raw fine-tuned model; remaining 3 edge cases hardened deterministically in `guard.py` v1.1.
+- **Adversarial Red-Teaming & Guardrail Verification:** `22/25` (`88.0%`) passed on raw fine-tuned weights; remaining edge cases hardened in `guard.py` (5-tier priority router, injection clause stripping, ASCII-digit multilingual unit verification, and stateless per-turn isolation — verified at `245/245` deterministic and `14/14` live SLM checks).
 - **Confidence Escalation (`precision_coverage.png`):** Threshold `tau=0.90` lifts exact-match precision from `38.0%` to `88.2%` (`95.0%` at `tau=0.95`).
-- **CPU Fallback Speed:** `2.43 tok/s` (`x86_64`, 4 vCPUs; FP32 merged LoRA).
+- **CPU Fallback Speed:** `2.43 tok/s` (Kaggle CPU VM, `x86_64`, 4 vCPUs; FP32 merged LoRA).
 
 ---
 
-## Project Architecture (7 Clean Modules)
+## Project Architecture (6 Python Modules + Universal Notebook)
 
 ```text
 Heathcare-Bot/
 ├── setup_env.py                     # Cross-platform setup, GPU/MPS/CPU check & offline model caching
-├── guard.py                         # Unified safety shield: DPDP PII, XML sandbox, dosage verifier, SHA-256 audit
+├── guard.py                         # 5-tier safety & intent shield: DPDP PII, XML sandbox, dosage verifier, SHA-256 audit
 ├── data.py                          # Dataset pipeline (MeDAL + Indian synthetic + safety) & 0% leakage audit
 ├── train.py                         # 4-bit NF4 QLoRA fine-tuning (r=16, alpha=32) + loss curve export
 ├── benchmark.py                     # 3 baselines + 4-bit/FP16 eval + 25 red-team prompts + CPU benchmark
-├── demo.py                          # Offline CLI & live interview prompt runner (CUDA / MPS / CPU)
-├── demo.py                           # Interactive Gradio web UI (local & --share cloud launch)
+├── demo.py                          # Unified offline Chat UI (Gradio) & CLI runner (CUDA / MPS / CPU)
 ├── notebook_demo.ipynb              # Universal 1-click notebook for Google Colab & Kaggle
 ├── indian_clinical_100.jsonl        # 100-item Indian clinical abbreviation benchmark (0% train overlap)
 ├── INDIAN_TESTSET_LABELING_NOTES.md # Provenance, labeling rules & item-by-item reference table
@@ -51,7 +50,7 @@ Heathcare-Bot/
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/heyvinay-lab/Heathcare-Bot.git
+git clone [https://github.com/heyvinay-lab/Heathcare-Bot.git](https://github.com/heyvinay-lab/Heathcare-Bot.git)
 cd Heathcare-Bot
 
 # 2. Check environment & install dependencies
@@ -60,7 +59,7 @@ python setup_env.py --install
 # pip install -r requirements-cuda.txt
 
 # 3. Run fast offline verification checks (< 3 seconds total, no GPU required)
-python guard.py        # 5 deterministic safety & DPDP PII unit tests
+python guard.py        # Built-in DPDP PII, dosage, 5-tier intent & zero-PHI audit tests
 python data.py         # Dataset stats & 0.0% contamination audit
 python train.py        # Inspect saved QLoRA adapter & convergence metrics
 python benchmark.py    # Print 3-baseline comparison, Red-Team 25 & CPU speed
@@ -68,14 +67,14 @@ python benchmark.py    # Print 3-baseline comparison, Red-Team 25 & CPU speed
 # 4. Pre-cache base model once (3.09 GB) for strict air-gapped offline use
 python setup_env.py --download-model
 
-# 5. Run strictly offline CLI demo or Gradio web UI
+# 5. Run strictly offline CLI demo or Gradio Chat UI
 python demo.py --offline --presets
 python demo.py --offline --prompt "Tab. Metformin 500mg BD PC for 30 days."
 python demo.py --offline
 ```
 
 ### Run on Google Colab or Kaggle
-Upload or open **`notebook_demo.ipynb`** in Google Colab or Kaggle (T4 GPU recommended) and click **Run All**—it clones this repository, verifies every module, displays all plots/tables, and launches the interactive Gradio UI automatically.
+Upload or open **`notebook_demo.ipynb`** in Google Colab or Kaggle (T4 GPU recommended) and click **Run All**—it clones this repository, verifies every module, displays all plots/tables, and launches the interactive Gradio Chat UI automatically (`!python demo.py --share`).
 
 ### Reproducing Training & Full Evaluation (Optional, CUDA GPU Required)
 ```bash
