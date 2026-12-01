@@ -10,3 +10,7 @@ audit_log.jsonl
 *.zip
 .DS_Store
 Thumbs.db
+
+.vscode/
+
+.vscode/
