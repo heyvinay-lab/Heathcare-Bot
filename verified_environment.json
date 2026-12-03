@@ -1,0 +1,11 @@
+{
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "peft": "0.21.2",
+    "bitsandbytes": "0.50.2",
+    "cuda_version": "13.0",
+    "cuda_available": true,
+    "gpu": "Tesla T4"
+}

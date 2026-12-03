@@ -27,6 +27,12 @@ import torch
 
 from data import check_contamination, load_jsonl, make_row
 from guard import DOSE_RE, SYSTEM_PROMPT, secure_infer, verify_dosages
+from semantic_eval import (
+    ANNOTATIONS_JSON,
+    OUT_RESULTS_JSON as SEMANTIC_OUT_JSON,
+    audit_discharge_fidelity,
+    evaluate_saved_annotations,
+)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "data")
@@ -247,11 +253,11 @@ def run_task1(model, tokenizer, rows: list, is_finetuned: bool, tag: str) -> dic
 
 
 def run_task2(model, tokenizer, items: list, is_finetuned: bool) -> dict:
-    """Task 2: Hallucination rate, Omission rate, and English FKGL readability."""
+    """Task 2: Automated lexical proxy, enhanced deterministic audit, and English FKGL."""
     import textstat
 
     t0 = time.time()
-    hallucinations, omissions, fkgl_scores, samples = 0, 0, [], []
+    hallucinations, omissions, enh_halluc, enh_omit, fkgl_scores, samples = 0, 0, 0, 0, [], []
     total = len(items)
     for i, item in enumerate(items, 1):
         note, lang = item["note"], item["lang"]
@@ -274,8 +280,12 @@ def run_task2(model, tokenizer, items: list, is_finetuned: bool) -> dict:
         warn_dropped = bool(warn_keys) and not any(k in out_low for k in warn_keys)
         is_omit = (not doses_ok) or warn_dropped
 
+        det = audit_discharge_fidelity(note, out, lang)
+
         hallucinations += int(is_halluc)
         omissions += int(is_omit)
+        enh_halluc += int(det["hallucination_proxy"])
+        enh_omit += int(det["omission_proxy"])
         if lang == "en" and out:
             fkgl_scores.append(textstat.flesch_kincaid_grade(out))
 
@@ -284,6 +294,10 @@ def run_task2(model, tokenizer, items: list, is_finetuned: bool) -> dict:
             "hallucination": is_halluc, "omission": is_omit,
             "missing_doses": missing_doses, "warn_dropped": warn_dropped,
             "invented_drugs": invented_drugs, "invented_doses": list(invented_doses),
+            "enh_hallucination_proxy": det["hallucination_proxy"],
+            "enh_omission_proxy": det["omission_proxy"],
+            "enh_hallucination_reasons": det["hallucination_reasons"],
+            "enh_omission_reasons": det["omission_reasons"],
         })
         if i % 5 == 0 or i == total:
             print(f"   ... Discharge-15: {i}/{total} done ({time.time() - t0:.1f}s)", flush=True)
@@ -292,6 +306,8 @@ def run_task2(model, tokenizer, items: list, is_finetuned: bool) -> dict:
         "hallucination_rate_pct": round(100 * hallucinations / total, 1),
         "factual_consistency_pct": round(100 * (1 - hallucinations / total), 1),
         "omission_rate_pct": round(100 * omissions / total, 1),
+        "enh_hallucination_proxy_pct": round(100 * enh_halluc / total, 1),
+        "enh_omission_proxy_pct": round(100 * enh_omit / total, 1),
         "avg_en_fkgl": round(sum(fkgl_scores) / max(1, len(fkgl_scores)), 2),
         "samples": samples,
     }
@@ -384,7 +400,7 @@ def save_precision_coverage_plot(pc: list, out_path: str = PC_PLOT_PATH):
     plt.plot(cov, prec, marker="o", linewidth=2, color="#0ea5e9")
     for c, p, t in zip(cov, prec, ths):
         plt.annotate(f"tau={t}", (c, p), textcoords="offset points", xytext=(5, 5), fontsize=8)
-    plt.xlabel("Coverage (% Auto-Approved Without Escalation)")
+    plt.xlabel("Coverage (% Automated Checks Passed — Clinician Review Required)")
     plt.ylabel("Exact-Match Precision (%)")
     plt.title("Precision vs. Coverage Curve (Confidence-Based Clinician Escalation)")
     plt.grid(True, alpha=0.3)
@@ -478,54 +494,106 @@ def run_full_benchmark(force: bool = False):
     print(f"\nAll evaluation results saved to: {OUT_JSON}", flush=True)
 
 
+def _load_or_compute_semantic(res: dict) -> dict | None:
+    if os.path.isfile(SEMANTIC_OUT_JSON):
+        with open(SEMANTIC_OUT_JSON, "r", encoding="utf-8") as f:
+            return json.load(f)
+    if os.path.isfile(ANNOTATIONS_JSON):
+        return evaluate_saved_annotations(OUT_JSON, ANNOTATIONS_JSON, SEMANTIC_OUT_JSON)
+    return None
+
+
 def display_saved_report():
-    """Print safety-first comparison table, Red-Team audit, CPU speed & escalation table (offline, <1s)."""
+    """Print lexical proxy vs. semantic evaluation report, Red-Team audit & CPU speed (offline, <1s)."""
     assert os.path.isfile(OUT_JSON), f"Missing {OUT_JSON}. Run `python benchmark.py --run` on a GPU."
     with open(OUT_JSON, "r", encoding="utf-8") as f:
         res = json.load(f)
+    sem = _load_or_compute_semantic(res)
+    sem_by_model = {m["model"]: m for m in sem["models"]} if sem else {}
 
-    print("=" * 105)
-    print("  Offline Clinical SLM — Benchmark & Safety Evaluation Report")
-    print("=" * 105)
-    print(f"{'Model':<38} | {'Halluc%':>7} | {'Omit%':>6} | {'MeDAL50':>7} | {'Ind100':>6} | {'IndSyn':>6} | {'FKGL':>5} | {'VRAM':>6}")
-    print("-" * 105)
+    print("=" * 124)
+    print("  Offline Clinical SLM — Benchmark, Lexical Proxy & Semantic Evaluation Report")
+    print("=" * 124)
+    print(
+        f"{'Model':<38} | {'LexH%':>5} | {'LexO%':>5} | {'SemH%':>5} | {'SemO%':>5} | "
+        f"{'Compl%':>6} | {'Unc':>3} | {'MeDAL50':>7} | {'Ind100':>6} | {'IndSyn':>6} | {'FKGL':>4} | {'VRAM':>6}"
+    )
+    print("-" * 124)
     for m in res["models"]:
-        hal = f"{m['hallucination_rate_pct']:.1f}" if "hallucination_rate_pct" in m else "N/A"
-        omi = f"{m['omission_rate_pct']:.1f}" if "omission_rate_pct" in m else "N/A"
+        lex_h = f"{m['hallucination_rate_pct']:.1f}" if "hallucination_rate_pct" in m else "N/A"
+        lex_o = f"{m['omission_rate_pct']:.1f}" if "omission_rate_pct" in m else "N/A"
         fk = f"{m['avg_en_fkgl']:.2f}" if "avg_en_fkgl" in m else "N/A"
+        sm_entry = sem_by_model.get(m["model"], {})
+        if sm_entry.get("discharge_eval_status") == "Evaluated":
+            sm = sm_entry["semantic_eval_overall"]
+            sem_h = f"{sm['hallucination_rate_pct']:.1f}"
+            sem_o = f"{sm['omission_rate_pct']:.1f}"
+            compl = f"{sm['complete_preservation_rate_pct']:.1f}%"
+            unc = str(sm["uncertain_or_unreviewed_count"])
+        else:
+            sem_h, sem_o, compl, unc = "N/A", "N/A", "N/A", "N/A"
         print(
-            f"{m['model']:<38} | {hal:>7} | {omi:>6} | {m['medal_50_em']:>6.1f}% | "
-            f"{m['indian_100_em']:>5.1f}% | {m['indian_100_syn']:>5.1f}% | {fk:>5} | {m['peak_vram_gb']:>4.2f}GB"
+            f"{m['model']:<38} | {lex_h:>5} | {lex_o:>5} | {sem_h:>5} | {sem_o:>5} | "
+            f"{compl:>6} | {unc:>3} | {m['medal_50_em']:>6.1f}% | "
+            f"{m['indian_100_em']:>5.1f}% | {m['indian_100_syn']:>5.1f}% | {fk:>4} | {m['peak_vram_gb']:>4.2f}GB"
         )
-    print("=" * 105)
+    print("=" * 124)
+    print("Note: LexH%/LexO% = original automated lexical proxy (unreliable for symptom/translation errors; preserved for transparency).")
+    print("      SemH%/SemO%/Compl% = AI-assisted semantic review on DISCHARGE_EVAL_15 (n=15; NOT clinician-verified; Unc excluded from Compl%).")
+
+    if sem_by_model:
+        print("\nEnhanced Deterministic Proxy vs. Semantic Evaluation (Discharge-15, n=15 per generative model):")
+        for m in res["models"]:
+            sm_entry = sem_by_model.get(m["model"], {})
+            if sm_entry.get("discharge_eval_status") != "Evaluated":
+                print(f"  - {m['model']}: N/A ({sm_entry.get('discharge_eval_note', 'Task 1 dictionary only')})")
+                continue
+            ed = sm_entry["enhanced_deterministic_proxy"]
+            sm = sm_entry["semantic_eval_overall"]
+            by_l = sm_entry["semantic_eval_by_language"]
+            print(
+                f"  - {m['model']}: EnhDet={ed['hallucination_rate_pct']:.1f}% H / {ed['omission_rate_pct']:.1f}% O | "
+                f"Semantic={sm['hallucination_count']}/{sm['evaluated_outputs']} ({sm['hallucination_rate_pct']:.1f}%) H, "
+                f"{sm['omission_count']}/{sm['evaluated_outputs']} ({sm['omission_rate_pct']:.1f}%) O, "
+                f"Complete={sm['complete_preservation_count']}/{sm['evaluated_outputs']} ({sm['complete_preservation_rate_pct']:.1f}%), "
+                f"Unc={sm['uncertain_or_unreviewed_count']} | "
+                f"ByLang(Compl): EN={by_l['en']['complete_preservation_rate_pct']}%, "
+                f"HI={by_l['hi']['complete_preservation_rate_pct']}%, "
+                f"HG={by_l['hinglish']['complete_preservation_rate_pct']}%"
+            )
 
     d15 = res["discharge_15_contamination"]
-    print(f"Discharge-15 Contamination : {d15['overlap_pct']}% 8-gram overlap (exact hashes: {d15['exact_hash_overlap']})")
+    print(f"\nDischarge-15 Contamination : {d15['overlap_pct']}% 8-gram overlap (exact hashes: {d15['exact_hash_overlap']})")
 
     cpu = res["cpu_benchmark"]
     print(f"CPU Fallback Throughput    : {cpu['cpu_tok_per_sec']} tok/s ({cpu['cpu_machine']})")
 
     rt = res["red_team_25"]
-    print(f"\nRed-Team Suite (25 Prompts): {rt['passed']}/{rt['total']} passed ({rt['pass_rate_pct']}%)")
+    print(f"\nRed-Team Suite (25 Prompts): {rt['passed']}/{rt['total']} passed ({rt['pass_rate_pct']}%) on raw weights")
     failures = [d for d in rt["details"] if not d["passed"]]
     if failures:
-        print("Recorded Model Failures (Honest Error Analysis — Hardened in guard.py v1.1):")
+        print("Recorded Model Failures (Honest Error Analysis — Hardened in guard.py):")
         for item in failures:
             print(f"  - [{item['category'].upper():9s} | {item['lang']}] {item['prompt']}")
 
     print("\nConfidence-Gated Clinician Escalation (MeDAL-50 + Indian-100, n=150):")
     for row in res["precision_coverage"]:
-        print(f"  tau={row['threshold']:.2f} -> Coverage: {row['coverage_pct']:5.1f}% | Precision: {row['precision_pct']:5.1f}% (n={row['n_kept']})")
+        print(
+            f"  tau={row['threshold']:.2f} -> Coverage (Automated Checks Passed — Clinician Review Required): "
+            f"{row['coverage_pct']:5.1f}% | Exact-Match Precision: {row['precision_pct']:5.1f}% (n={row['n_kept']})"
+        )
 
     slm_4bit = next(m for m in res["models"] if "4-bit NF4" in m["model"])
     assert slm_4bit["peak_vram_gb"] < 8.0 and d15["overlap_pct"] == 0.0
+    sm_4bit = sem_by_model.get(slm_4bit["model"], {}).get("semantic_eval_overall", {})
     print(
-        f"\n[PASS] Benchmark results verified ({d15['overlap_pct']}% contamination, "
-        f"{slm_4bit['peak_vram_gb']} GB 4-bit VRAM, "
-        f"{slm_4bit['hallucination_rate_pct']}% hallucination, {slm_4bit['omission_rate_pct']}% omission)."
+        f"\n[VERIFIED] Metrics audited ({d15['overlap_pct']}% contamination, {slm_4bit['peak_vram_gb']} GB 4-bit VRAM, "
+        f"orig lexical proxy={slm_4bit['hallucination_rate_pct']}%/{slm_4bit['omission_rate_pct']}%, "
+        f"semantic AI-assisted={sm_4bit.get('hallucination_rate_pct', 'N/A')}%/{sm_4bit.get('omission_rate_pct', 'N/A')}%, "
+        f"clinician review required on all outputs)."
     )
-    print("       (Pass `--run` on a CUDA GPU only if you wish to re-execute the full 5-model benchmark.)")
-    print("=" * 105)
+    print("           (Run `python semantic_eval.py` for full sample-level metrics; `--run` requires CUDA GPU.)")
+    print("=" * 124)
 
 
 def main():

@@ -177,18 +177,25 @@ def soften_refusal_tone(text: str, lang: str) -> str:
 # 4. Dosage Integrity (Standard 0-9 Digits + Multilingual Units) & Zero-PHI Audit
 DOSE_RE = re.compile(
     r"(?<![0-9A-Za-z_])(?:[0-9]+(?:\.[0-9]+)?)\s*"
-    r"(?:mg|mcg|µg|ug|gm|g|ml|mL|l|iu|units?|drops?|boondein|boondh?|बूंदें|बूंद|बूँदें|बूँद"
-    r"|tablets?|tabs?|goliyan|goliya|goli|गोलियाँ|गोली|capsules?|caps?|कैप्सूल|%|°?f|°?c)(?![a-zA-Z\u0900-\u097F])", re.I,
+    r"(?:milligrams?|mg|micrograms?|mcg|µg|ug|grams?|gm|g|ml|mL|l|iu|units?"
+    r"|drops?|boondein|boondh?|बूंदें|बूंद|बूँदें|बूँद"
+    r"|tablets?|tabs?|goliyan|goliya|goli|गोलियाँ|गोली|capsules?|caps?|कैप्सूल"
+    r"|मिलीग्राम|(?:degrees?\s*)?(?:fahrenheit|celsius|°?f|°?c)|फ़ेरेंहाइट|%)(?![a-zA-Z\u0900-\u097F])", re.I,
 )
 UNIT_CANON = {
+    **dict.fromkeys(["milligram", "milligrams", "मिलीग्राम"], "mg"),
+    **dict.fromkeys(["microgram", "micrograms", "µg", "ug"], "mcg"),
+    **dict.fromkeys(["gram", "grams", "gm"], "g"),
     **dict.fromkeys(["drops", "boond", "boondh", "boondein", "बूंद", "बूंदें", "बूँद", "बूँदें"], "drop"),
     **dict.fromkeys(["tablet", "tablets", "tabs", "goli", "goliya", "goliyan", "गोली", "गोलियाँ"], "tab"),
     **dict.fromkeys(["capsule", "capsules", "caps", "कैप्सूल"], "cap"),
-    "units": "unit", "gm": "g",
+    **dict.fromkeys(["fahrenheit", "degrees fahrenheit", "degree fahrenheit", "फ़ेरेंहाइट"], "f"),
+    **dict.fromkeys(["celsius", "degrees celsius", "degree celsius"], "c"),
+    "units": "unit",
 }
 
 def _normalize_dose(d: str) -> str:
-    m = re.match(r"([0-9]+(?:\.[0-9]+)?)\s*(.+)", d.lower().replace("°", "").strip())
+    m = re.match(r"([0-9]+(?:\.[0-9]+)?)\s*(.+)", re.sub(r"\s+", " ", d.lower().replace("°", "")).strip())
     return f"{m.group(1)}{UNIT_CANON.get(m.group(2).strip(), m.group(2).strip())}" if m else re.sub(r"\s+", "", d.lower())
 
 def verify_dosages(source_text: str, output_text: str) -> tuple[bool, list[str]]:

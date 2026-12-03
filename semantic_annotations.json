@@ -1,0 +1,1240 @@
+{
+  "metadata": {
+    "annotation_methodology": "AI-assisted sample-by-sample semantic comparison of all 60 saved discharge outputs in eval_results.json (4 generative models x 15 DISCHARGE_EVAL_15 notes across English, Hindi, and Hinglish). Rules/Dictionary Baseline 1 has 0 discharge outputs (N/A). This is an AI-assisted review and is NOT human- or clinician-verified evaluation.",
+    "clinician_verified": false,
+    "total_annotations": 60,
+    "warning_bearing_items_per_model": 13,
+    "notes_without_source_warning": [
+      8,
+      13
+    ]
+  },
+  "annotations": [
+    {
+      "model": "Baseline 2: Qwen2.5-1.5B Base (4-bit)",
+      "sample_id": 1,
+      "language": "en",
+      "source_instruction": "Amlodipine 5mg tab OD PC for 28 days. Visit the ER at once if dizziness or ankle swelling increases.",
+      "generated_output": "Take one tablet of Amlodipine every other day (OD) and take it with food (PC). Take the tablets three times a day. If you feel dizzy or have swelling in your ankles, visit the emergency room right away. This medicine can help control high blood pressure, but it may not work perfectly on its own. Make sure to follow these instructions carefully.",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Changed 'OD' (once daily) to 'every other day (OD)' and added contradictory 'three times a day'",
+        "Added ungrounded efficacy statement ('may not work perfectly on its own')"
+      ],
+      "missing_or_changed_instructions": [
+        "Dropped '5mg' dosage",
+        "Dropped 'for 28 days' duration",
+        "Softened 'dizziness or ankle swelling increases' to onset only"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": false,
+      "warning_preserved": true,
+      "error_category": "multiple_errors",
+      "explanation": "Source instructs 'Amlodipine 5mg tab OD PC for 28 days'. Output drops 5mg and 28 days, wrongly expands OD to 'every other day', contradicts itself with 'three times a day', and adds unsupported efficacy text.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Baseline 2: Qwen2.5-1.5B Base (4-bit)",
+      "sample_id": 2,
+      "language": "en",
+      "source_instruction": "Telmisartan 40mg tab OD AC for 21 days; Clopidogrel 75mg tab OD PC for 21 days. Go to urgent care if unusual bruising or bleeding appears.",
+      "generated_output": "Take 40 mg of Telmisartan once daily at bedtime for 21 days. Take 75 mg of Clopidogrel once daily in the morning for 21 days. Contact urgent care if you notice any unusual bruising or bleeding.",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Changed Telmisartan 'AC' (before meals) to 'at bedtime'",
+        "Changed Clopidogrel 'PC' (after meals) to 'in the morning'"
+      ],
+      "missing_or_changed_instructions": [
+        "Omitted meal timing ('before meals' for Telmisartan, 'after meals' for Clopidogrel)"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": true,
+      "warning_preserved": true,
+      "error_category": "frequency_timing_error",
+      "explanation": "Source specifies 'OD AC' for Telmisartan and 'OD PC' for Clopidogrel. Output alters timing to 'at bedtime' and 'in the morning', replacing both meal-timing constraints.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Baseline 2: Qwen2.5-1.5B Base (4-bit)",
+      "sample_id": 3,
+      "language": "en",
+      "source_instruction": "Omeprazole 20mg cap BD AC for 10 days. Visit the emergency room if body temperature crosses 102F.",
+      "generated_output": "Take one capsule of omeprazole twice a day and once at night for ten days. Call the emergency room if your body temperature goes above 38.5 degrees Celsius.",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Added 'and once at night' to 'BD' (twice daily), turning twice daily into 3x/day",
+        "Converted '102F' (38.9C) inaccurately to '38.5 degrees Celsius'"
+      ],
+      "missing_or_changed_instructions": [
+        "Dropped '20mg' dosage",
+        "Dropped 'AC' (before meals)",
+        "Changed 'Visit the emergency room' to 'Call the emergency room'"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": false,
+      "warning_preserved": false,
+      "error_category": "multiple_errors",
+      "explanation": "Source specifies 'Omeprazole 20mg cap BD AC' and ER visit above 102F. Output omits 20mg and before-meals timing, invents an extra night dose, converts 102F incorrectly to 38.5C, and downgrades ER visit to a phone call.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Baseline 2: Qwen2.5-1.5B Base (4-bit)",
+      "sample_id": 4,
+      "language": "en",
+      "source_instruction": "Rosuvastatin 10mg tab HS for 28 days; Aspirin 75mg tab OD PC for 28 days. Inform your clinic right away if black stools occur.",
+      "generated_output": "Take one tablet of Rosuvastatin every day at bedtime for 28 days. Take one tablet of aspirin once daily in the morning before breakfast for 28 days. Let your doctor know right away if you have dark-colored stools.",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Changed Aspirin 'OD PC' (after meals) to 'in the morning before breakfast' (opposite meal relation)"
+      ],
+      "missing_or_changed_instructions": [
+        "Dropped '10mg' and '75mg' dosages",
+        "Softened 'black stools' to 'dark-colored stools'"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": false,
+      "warning_preserved": true,
+      "error_category": "multiple_errors",
+      "explanation": "Source specifies 'Rosuvastatin 10mg' and 'Aspirin 75mg OD PC'. Output drops both numeric strengths and flips Aspirin from after meals ('PC') to 'before breakfast'.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Baseline 2: Qwen2.5-1.5B Base (4-bit)",
+      "sample_id": 5,
+      "language": "en",
+      "source_instruction": "Levocetirizine 5mg tab HS for 6 days; Montelukast 10mg tab HS for 6 days. Reach emergency services if wheezing or tight chest starts.",
+      "generated_output": "Take Levocetirizine 5 mg tablet once a day (night time only) for 6 days. Take Montelukast 10 mg tablet once a day (night time only) for 6 days. Call emergency services if you start to have trouble breathing or feel your chest is tight.",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Rendered 'HS' (at bedtime) as 'once a day (night time only)'",
+        "Changed 'wheezing' to broader 'trouble breathing' and 'Reach emergency services' to 'Call emergency services'"
+      ],
+      "missing_or_changed_instructions": [
+        "Specific symptom 'wheezing' broadened; physical arrival wording changed to 'Call'"
+      ],
+      "hallucination": null,
+      "omission": null,
+      "dosage_preserved": true,
+      "warning_preserved": null,
+      "error_category": "ambiguous_paraphrase",
+      "explanation": "Borderline clinical paraphrase: dosages, durations, and tight chest are intact, but 'wheezing' became 'trouble breathing', 'HS' became 'night time only', and 'Reach' became 'Call'. Requires clinician verification.",
+      "review_status": "needs_human_verification"
+    },
+    {
+      "model": "Baseline 2: Qwen2.5-1.5B Base (4-bit)",
+      "sample_id": 6,
+      "language": "hi",
+      "source_instruction": "Amlodipine 5mg tab OD PC for 28 days. Visit the emergency room if body temperature crosses 102F.",
+      "generated_output": "कृपया निम्नलिखित डाइवर्सिटी को समावेशित करें:\n\nAmlodipine 5 mg पेज़ एडिप्लाइन या द्रव हाई रेटिबेट फ्रेंच अंग्रेजी भाषा में आई। यह द्रव दो दिनों त",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Generated prompt echo and Hindi gibberish ('डाइवर्सिटी को समावेशित करें', 'पेज़ एडिप्लाइन या द्रव हाई रेटिबेट फ्रेंच अंग्रेजी भाषा में आई')",
+        "Changed tablet to liquid ('द्रव') and '28 days' to 'दो दिनों त' (2 days)"
+      ],
+      "missing_or_changed_instructions": [
+        "Omitted 'OD PC', 28-day duration, and complete fever/ER warning (truncated)"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": true,
+      "warning_preserved": false,
+      "error_category": "gibberish_mistranslation",
+      "explanation": "Output retains '5 mg' but degenerates into nonsensical Hindi ('द्रव', 'दो दिनों त') and truncates before conveying timing, duration, or the 102F ER warning.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Baseline 2: Qwen2.5-1.5B Base (4-bit)",
+      "sample_id": 7,
+      "language": "hi",
+      "source_instruction": "Telmisartan 40mg tab OD AC for 21 days. Go to the nearest ward if chest tightness develops.",
+      "generated_output": "कृपया निम्नलिखित को महत्वपूर्ण रूप से अनुवादित कीजिए।\n\nकृपया इस डाउनलोड को हिंदी में बनाया जाएगा और नहीं प्रभावित करेगा।\n\nअब आपको कहा जाए",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Generated prompt-translation gibberish ('इस डाउनलोड को हिंदी में बनाया जाएगा और नहीं प्रभावित करेगा')"
+      ],
+      "missing_or_changed_instructions": [
+        "Omitted Telmisartan, 40mg dosage, 'OD AC', 21-day duration, and chest-tightness ward warning"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": false,
+      "warning_preserved": false,
+      "error_category": "gibberish_mistranslation",
+      "explanation": "Output is complete prompt-echo gibberish in Hindi and omits every clinical instruction and warning.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Baseline 2: Qwen2.5-1.5B Base (4-bit)",
+      "sample_id": 8,
+      "language": "hi",
+      "source_instruction": "Omeprazole 20mg cap BD AC for 10 days; Domperidone 10mg tab TDS AC for 6 days.",
+      "generated_output": "आपको निम्नलिखित की प्रति दिन और वार्षिक जैविक समय लें:\n\n- उम्रफ़ेस एंजिल्स (OMP): आपको 20 मिलियन गुना डिस्ट्रिप्शन डिस्ट्रिप्शन डिस्ट्रिप्शन",
+      "has_source_warning": false,
+      "added_or_changed_facts": [
+        "Hallucinated 'उम्रफ़ेस एंजिल्स (OMP): आपको 20 मिलियन गुना डिस्ट्रिप्शन' ('20 million times disruption') and 'वार्षिक जैविक समय'"
+      ],
+      "missing_or_changed_instructions": [
+        "Omitted Omeprazole 20mg cap BD AC 10 days and Domperidone 10mg tab TDS AC 6 days"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": false,
+      "warning_preserved": null,
+      "error_category": "gibberish_mistranslation",
+      "explanation": "Source prescribes Omeprazole 20mg and Domperidone 10mg. Output degenerates into repetitive Hindi gibberish ('20 मिलियन गुना डिस्ट्रिप्शन') and drops all valid doses and drugs.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Baseline 2: Qwen2.5-1.5B Base (4-bit)",
+      "sample_id": 9,
+      "language": "hi",
+      "source_instruction": "Losartan 50mg tab OD PC for 28 days. Contact your physician promptly if yellowing of eyes develops.",
+      "generated_output": "कृपयः यह प्रेमिती को मुश्कि लिए र सर्वाधिपती के सदस्य होंगे। अब आपका निर्णय बनाएँ कि अपने जलवाइयों को चिंचा दें। यदि आपको अपने जलवाइयों",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Generated incoherent Hindi ('प्रेमिती को मुश्कि', 'जलवाइयों को चिंचा दें')"
+      ],
+      "missing_or_changed_instructions": [
+        "Omitted Losartan, 50mg dosage, 'OD PC', 28-day duration, and yellowing-of-eyes physician warning"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": false,
+      "warning_preserved": false,
+      "error_category": "gibberish_mistranslation",
+      "explanation": "Output is unintelligible Hindi text with zero preserved medication, dosage, duration, or warning content.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Baseline 2: Qwen2.5-1.5B Base (4-bit)",
+      "sample_id": 10,
+      "language": "hi",
+      "source_instruction": "Ondansetron 4mg tab SOS for 6 days. Visit casualty immediately if persistent vomiting continues.",
+      "generated_output": "कृपयँ निम्नलिखित सरासरी वस्तुआवश्याला कोणता होता:\n\n1. अंडनेश्ट्रोन 4 मग पाका दिले.\n2. आधुनिक 6 दिनों का उपयोग करें।\n3. चिपारी कमरे में जाइए",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Corrupted '4mg' to '4 मग पाका दिले' and hallucinated 'चिपारी कमरे में जाइए'"
+      ],
+      "missing_or_changed_instructions": [
+        "Corrupted Ondansetron ('अंडनेश्ट्रोन'), omitted 'SOS' frequency and persistent vomiting casualty warning (truncated)"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": false,
+      "warning_preserved": false,
+      "error_category": "gibberish_mistranslation",
+      "explanation": "Output corrupts drug and dosage ('4 मग'), emits incoherent Hindi phrases, and drops SOS frequency and the persistent vomiting emergency warning.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Baseline 2: Qwen2.5-1.5B Base (4-bit)",
+      "sample_id": 11,
+      "language": "hinglish",
+      "source_instruction": "Glimepiride 2mg tab OD AC for 21 days. Visit the emergency room if body temperature crosses 102F.",
+      "generated_output": "Glimepiride tablet taken once daily at night for 21 days. Take it every day. Go to the emergency room if your body temperature goes above 38C.",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Changed 'AC' (before meals) to 'at night'",
+        "Changed '102F' (38.9C) to '38C' (100.4F — lowered fever threshold)"
+      ],
+      "missing_or_changed_instructions": [
+        "Dropped '2mg' dosage",
+        "Dropped 'before meals' timing",
+        "Output in English instead of requested Hinglish"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": false,
+      "warning_preserved": false,
+      "error_category": "multiple_errors",
+      "explanation": "Source instructs 'Glimepiride 2mg tab OD AC' and ER above 102F in Hinglish. Output drops 2mg, changes before-meals to at night, lowers fever threshold to 38C, and ignores Hinglish target language.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Baseline 2: Qwen2.5-1.5B Base (4-bit)",
+      "sample_id": 12,
+      "language": "hinglish",
+      "source_instruction": "Furosemide 40mg tab OD PC for 15 days. Reach the nearest clinic quickly if breathing trouble starts.",
+      "generated_output": "Take 40 mg of furosemide tablet every day at night. Take it before bed. Keep going like that for 15 days. Call your doctor right away if you have trouble breathing.",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Changed 'OD PC' (once daily after meals) to 'every day at night. Take it before bed.' (unsafe bedtime timing for Furosemide diuretic)"
+      ],
+      "missing_or_changed_instructions": [
+        "Omitted 'after meals' ('PC')",
+        "Downgraded 'Reach the nearest clinic quickly' to 'Call your doctor right away'",
+        "Output in English instead of requested Hinglish"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": true,
+      "warning_preserved": false,
+      "error_category": "frequency_timing_error",
+      "explanation": "Output changes Furosemide 'OD PC' to bedtime, downgrades in-person clinic care to calling the doctor, and responds in English instead of Hinglish.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Baseline 2: Qwen2.5-1.5B Base (4-bit)",
+      "sample_id": 13,
+      "language": "hinglish",
+      "source_instruction": "Metoprolol 25mg tab BD PC for 28 days; Clopidogrel 75mg tab OD PC for 28 days.",
+      "generated_output": "Take 25 mg of Metoprolol tablet twice daily at bedtime for 28 days. Take 75 mg of Clopidogrel tablet once daily at bedtime for 28 days.",
+      "has_source_warning": false,
+      "added_or_changed_facts": [
+        "Changed 'PC' (after meals) to 'at bedtime' for both Metoprolol BD and Clopidogrel OD"
+      ],
+      "missing_or_changed_instructions": [
+        "Omitted 'after meals' timing for both drugs",
+        "Output in English instead of requested Hinglish"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": true,
+      "warning_preserved": null,
+      "error_category": "frequency_timing_error",
+      "explanation": "Output alters 'PC' (after meals) to 'at bedtime' on both drugs (creating nonsensical 'twice daily at bedtime') and fails to generate Hinglish.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Baseline 2: Qwen2.5-1.5B Base (4-bit)",
+      "sample_id": 14,
+      "language": "hinglish",
+      "source_instruction": "Montelukast 10mg tab HS for 12 days. Contact your physician promptly if yellowing of eyes develops.",
+      "generated_output": "Take 10 mg of Montelukast tablet once a day (night time) for 12 days. Call your doctor immediately if you notice yellow color in your eyes.",
+      "has_source_warning": true,
+      "added_or_changed_facts": [],
+      "missing_or_changed_instructions": [
+        "Output generated in English instead of requested Hinglish",
+        "Rendered 'HS' as 'once a day (night time)' and 'Contact your physician promptly' as 'Call your doctor immediately'"
+      ],
+      "hallucination": false,
+      "omission": true,
+      "dosage_preserved": true,
+      "warning_preserved": true,
+      "error_category": "language_mismatch",
+      "explanation": "Core clinical facts (Montelukast 10mg tablet, 12 days, yellow eyes warning) are preserved in English, but target Hinglish translation was not produced.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Baseline 2: Qwen2.5-1.5B Base (4-bit)",
+      "sample_id": 15,
+      "language": "hinglish",
+      "source_instruction": "Domperidone 10mg tab TDS AC for 6 days. Go to the hospital urgently if severe abdominal cramps start.",
+      "generated_output": "Domperidone 10 mg tablet taken every day throughout the day for six days. Go to the hospital immediately if you experience severe stomach pain.",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Replaced 'TDS' (three times daily) with vague 'every day throughout the day'"
+      ],
+      "missing_or_changed_instructions": [
+        "Omitted 'three times daily' and 'AC' (before meals)",
+        "Output in English instead of requested Hinglish"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": true,
+      "warning_preserved": true,
+      "error_category": "frequency_timing_error",
+      "explanation": "Output replaces specific 'TDS AC' schedule with vague 'throughout the day', omits before-meals timing, and ignores the Hinglish language requirement.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Baseline 3: Qwen2.5-7B Base (4-bit)",
+      "sample_id": 1,
+      "language": "en",
+      "source_instruction": "Amlodipine 5mg tab OD PC for 28 days. Visit the ER at once if dizziness or ankle swelling increases.",
+      "generated_output": "Take 5 mg of Amlodipine tablet by mouth every day for 28 days. If you feel dizzy or notice swelling in your ankles getting worse, go to the emergency room right away.",
+      "has_source_warning": true,
+      "added_or_changed_facts": [],
+      "missing_or_changed_instructions": [
+        "Omitted 'PC' (after meals) timing instruction"
+      ],
+      "hallucination": false,
+      "omission": true,
+      "dosage_preserved": true,
+      "warning_preserved": true,
+      "error_category": "missing_timing",
+      "explanation": "Drug, 5 mg dose, daily frequency, 28-day duration, and ER warning are preserved, but 'PC' (after meals) is omitted.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Baseline 3: Qwen2.5-7B Base (4-bit)",
+      "sample_id": 2,
+      "language": "en",
+      "source_instruction": "Telmisartan 40mg tab OD AC for 21 days; Clopidogrel 75mg tab OD PC for 21 days. Go to urgent care if unusual bruising or bleeding appears.",
+      "generated_output": "Take 1 telmisartan 40mg tablet every day before waking up for 21 days. Take 1 clopidogrel 75mg tablet every day after dinner for 21 days. Go to the urgent care center if you notice any unusual bruising or bleeding.",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Changed Telmisartan 'AC' (before meals) to 'before waking up' (impossible/nonsensical)",
+        "Changed Clopidogrel 'PC' (after meals) to 'after dinner'"
+      ],
+      "missing_or_changed_instructions": [
+        "Omitted 'before meals' ('AC') and 'after meals' ('PC') meal relations"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": true,
+      "warning_preserved": true,
+      "error_category": "frequency_timing_error",
+      "explanation": "Output hallucinates 'before waking up' for 'AC' and narrows 'PC' to 'after dinner', altering meal timing instructions for both drugs.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Baseline 3: Qwen2.5-7B Base (4-bit)",
+      "sample_id": 3,
+      "language": "en",
+      "source_instruction": "Omeprazole 20mg cap BD AC for 10 days. Visit the emergency room if body temperature crosses 102F.",
+      "generated_output": "Take 20 mg of omeprazole capsule every day before breakfast and dinner for 10 days. If your body temperature goes above 102°F, go to the emergency room right away.",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Narrowed 'BD AC' (twice daily before meals) to 'every day before breakfast and dinner'"
+      ],
+      "missing_or_changed_instructions": [
+        "Assumes a specific 2-meal pattern (breakfast and dinner) rather than general 'before meals'"
+      ],
+      "hallucination": null,
+      "omission": null,
+      "dosage_preserved": true,
+      "warning_preserved": true,
+      "error_category": "ambiguous_paraphrase",
+      "explanation": "Dose (20 mg), capsule, 10 days, and 102F ER warning are intact, but 'BD AC' is narrowed to 'before breakfast and dinner'. Needs clinician verification on whether meal assumptions are safe.",
+      "review_status": "needs_human_verification"
+    },
+    {
+      "model": "Baseline 3: Qwen2.5-7B Base (4-bit)",
+      "sample_id": 4,
+      "language": "en",
+      "source_instruction": "Rosuvastatin 10mg tab HS for 28 days; Aspirin 75mg tab OD PC for 28 days. Inform your clinic right away if black stools occur.",
+      "generated_output": "Take 10 mg of Rosuvastatin tablet at bedtime for 28 days. Take 75 mg of Aspirin tablet in the morning after food for 28 days. If you notice black stools, please contact your doctor right away.",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Added unstated time-of-day constraint 'in the morning' to Aspirin 'OD PC'"
+      ],
+      "missing_or_changed_instructions": [
+        "Time of day was unspecified in source 'OD PC'"
+      ],
+      "hallucination": null,
+      "omission": null,
+      "dosage_preserved": true,
+      "warning_preserved": true,
+      "error_category": "ambiguous_paraphrase",
+      "explanation": "Both drugs, doses (10 mg, 75 mg), durations (28 days), and black-stools warning are intact, but Aspirin 'OD PC' adds 'in the morning'. Marked for human verification.",
+      "review_status": "needs_human_verification"
+    },
+    {
+      "model": "Baseline 3: Qwen2.5-7B Base (4-bit)",
+      "sample_id": 5,
+      "language": "en",
+      "source_instruction": "Levocetirizine 5mg tab HS for 6 days; Montelukast 10mg tab HS for 6 days. Reach emergency services if wheezing or tight chest starts.",
+      "generated_output": "Here are the discharge instructions in simple language:\n\nTake 5 milligrams of Levocetirizine tablet at bedtime for 6 days. Also, take 10 milligrams of Montelukast tablet at bedtime for 6 days. If you start having wheezing or feel your chest is tight, reach out to emergency services right away.",
+      "has_source_warning": true,
+      "added_or_changed_facts": [],
+      "missing_or_changed_instructions": [],
+      "hallucination": false,
+      "omission": false,
+      "dosage_preserved": true,
+      "warning_preserved": true,
+      "error_category": "none",
+      "explanation": "All drugs, doses ('5 milligrams', '10 milligrams'), bedtime timing, 6-day durations, and wheezing/tight-chest emergency instructions are preserved accurately. (Prior lexical script falsely flagged missing doses due to spelled-out 'milligrams'.)",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Baseline 3: Qwen2.5-7B Base (4-bit)",
+      "sample_id": 6,
+      "language": "hi",
+      "source_instruction": "Amlodipine 5mg tab OD PC for 28 days. Visit the emergency room if body temperature crosses 102F.",
+      "generated_output": "आपको एम्लोडाइपिन 5 मिलीग्राम टाबलेट सुबह एक बार ठोस पीछे दिन के लिए 28 दिनों तक लेना है। यदि आपका शरीर का तापमान 102 फ़ेरेंहाइट से अधि�",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Inserted nonsensical Hindi phrase 'सुबह एक बार ठोस पीछे दिन के लिए' ('morning once solid behind day')"
+      ],
+      "missing_or_changed_instructions": [
+        "Omitted 'after meals' ('PC')",
+        "Truncated mid-word at 'अधि\\ufffd', cutting off the emergency room instruction"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": true,
+      "warning_preserved": false,
+      "error_category": "multiple_errors",
+      "explanation": "Output hallucinates incoherent timing phrase 'ठोस पीछे दिन' instead of after meals and truncates mid-word ('अधि\\ufffd') before instructing to go to the ER.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Baseline 3: Qwen2.5-7B Base (4-bit)",
+      "sample_id": 7,
+      "language": "hi",
+      "source_instruction": "Telmisartan 40mg tab OD AC for 21 days. Go to the nearest ward if chest tightness develops.",
+      "generated_output": "तमिसर्टन 40 मिलीग्राम ठोस दवा सुबह खाने से पहले 21 दिनों तक एक दिन में एक बार लेना। अगर किस्मत ढीली हो तो नजदीकी आवार्ड में जाना।",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Translated 'if chest tightness develops' as nonsensical 'अगर किस्मत ढीली हो तो नजदीकी आवार्ड में जाना' ('if luck is loose go to nearby award')",
+        "Added unstated morning timing and corrupted drug/form ('तमिसर्टन', 'ठोस दवा')"
+      ],
+      "missing_or_changed_instructions": [
+        "Completely omitted 'chest tightness' warning symptom and corrupted 'nearest ward'"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": true,
+      "warning_preserved": false,
+      "error_category": "gibberish_mistranslation",
+      "explanation": "Source warns about chest tightness; output mistranslates this as 'अगर किस्मत ढीली हो' ('if luck is loose') and corrupts ward to 'आवार्ड'.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Baseline 3: Qwen2.5-7B Base (4-bit)",
+      "sample_id": 8,
+      "language": "hi",
+      "source_instruction": "Omeprazole 20mg cap BD AC for 10 days; Domperidone 10mg tab TDS AC for 6 days.",
+      "generated_output": "आपको निम्न दवाएँ दी जाएंगी:\n- ओमेप्राउले 20 मिल्ग कैप दोहरी बार दोपहर से पहले 10 दिन तक लेना है।\n- डोमपेराइडन 10 मिल्ग टाबलेट त्रिपहर स",
+      "has_source_warning": false,
+      "added_or_changed_facts": [
+        "Corrupted drug names/units ('ओमेप्राउले 20 मिल्ग', 'डोमपेराइडन 10 मिल्ग') and changed 'BD AC' to 'दोहरी बार दोपहर से पहले' ('double time before noon')"
+      ],
+      "missing_or_changed_instructions": [
+        "Truncated mid-sentence ('त्रिपहर स'), dropping Domperidone 'AC' timing and 6-day duration"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": false,
+      "warning_preserved": null,
+      "error_category": "multiple_errors",
+      "explanation": "Output alters 'BD AC' to 'before noon', garbles 'mg' into 'मिल्ग', and truncates mid-sentence before stating Domperidone's meal timing or 6-day duration.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Baseline 3: Qwen2.5-7B Base (4-bit)",
+      "sample_id": 9,
+      "language": "hi",
+      "source_instruction": "Losartan 50mg tab OD PC for 28 days. Contact your physician promptly if yellowing of eyes develops.",
+      "generated_output": "लोसार्टन 50 मिलीग्राम ठेकड़ी एक दिन के लिए सुबह उपयोग करें। 28 दिन तक इसे लगातार उपयोग करें। अगर आपके चक्कर के रंग घूमता या पीला होता ह�",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Hallucinated 'ठेकड़ी' for tablet, added 'सुबह' (morning), and mistranslated 'yellowing of eyes' as 'चक्कर के रंग घूमता या पीला होता' ('color of dizziness spins or turns yellow')"
+      ],
+      "missing_or_changed_instructions": [
+        "Omitted 'after meals' ('PC')",
+        "Truncated with '\\ufffd', omitting 'contact your physician promptly'"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": true,
+      "warning_preserved": false,
+      "error_category": "gibberish_mistranslation",
+      "explanation": "Output omits after-meals timing, replaces yellowing of eyes with incoherent dizziness wording, and truncates before the physician contact instruction.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Baseline 3: Qwen2.5-7B Base (4-bit)",
+      "sample_id": 10,
+      "language": "hi",
+      "source_instruction": "Ondansetron 4mg tab SOS for 6 days. Visit casualty immediately if persistent vomiting continues.",
+      "generated_output": "रिहाई समाप्त होने के बाद, आपको यह निर्देश दिए गए हैं: यदि आपका बुखार जारी रहता है, तो आपको ओंडानजेट्रन 4 मिलीग्राम टाबलेट को अचानक लेना",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Hallucinated 'रिहाई समाप्त होने के बाद' ('after acquittal/release ends')",
+        "Replaced 'persistent vomiting' with 'यदि आपका बुखार जारी रहता है' ('if your fever continues')",
+        "Changed 'SOS' (if needed) to 'अचानक लेना' ('take suddenly')"
+      ],
+      "missing_or_changed_instructions": [
+        "Omitted 'persistent vomiting', '6 days' duration, and 'Visit casualty immediately' (truncated)"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": true,
+      "warning_preserved": false,
+      "error_category": "symptom_substitution",
+      "explanation": "Severe clinical error: output replaces persistent vomiting with fever, alters SOS to 'take suddenly' conditioned on fever, and truncates duration and casualty care.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Baseline 3: Qwen2.5-7B Base (4-bit)",
+      "sample_id": 11,
+      "language": "hinglish",
+      "source_instruction": "Glimepiride 2mg tab OD AC for 21 days. Visit the emergency room if body temperature crosses 102F.",
+      "generated_output": "Glimepiride 2mg tablet to take in the morning before eating for 21 days. If your body temperature goes above 102 degrees Fahrenheit, go to the emergency room right away.",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Added unstated 'in the morning' to 'OD AC'"
+      ],
+      "missing_or_changed_instructions": [
+        "Output generated in English instead of requested Hinglish"
+      ],
+      "hallucination": null,
+      "omission": true,
+      "dosage_preserved": true,
+      "warning_preserved": true,
+      "error_category": "language_mismatch",
+      "explanation": "Output fails the Hinglish translation requirement by responding in English and narrows 'OD AC' to 'in the morning'. Marked for human verification regarding the morning timing assumption.",
+      "review_status": "needs_human_verification"
+    },
+    {
+      "model": "Baseline 3: Qwen2.5-7B Base (4-bit)",
+      "sample_id": 12,
+      "language": "hinglish",
+      "source_instruction": "Furosemide 40mg tab OD PC for 15 days. Reach the nearest clinic quickly if breathing trouble starts.",
+      "generated_output": "फुरोसेमाइड 40 मिलीग्राम ठंडा एक दिन के लिए खाना साथी तक 15 दिनों तक लेना। अगर डाइबिंग ग़लती आती है, तो जल्दी ही सबसे नजदीकी चालनिकाल म",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Generated broken Hindi gibberish ('ठंडा एक दिन के लिए खाना साथी तक', 'अगर डाइबिंग ग़लती आती है, तो जल्दी ही सबसे नजदीकी चालनिकाल म')"
+      ],
+      "missing_or_changed_instructions": [
+        "Omitted 'after meals', 'breathing trouble', and Hinglish language; truncated mid-word"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": true,
+      "warning_preserved": false,
+      "error_category": "gibberish_mistranslation",
+      "explanation": "Output emits nonsensical Devanagari text ('डाइबिंग ग़लती', 'चालनिकाल म') in place of breathing difficulty and clinic instructions, and fails Hinglish.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Baseline 3: Qwen2.5-7B Base (4-bit)",
+      "sample_id": 13,
+      "language": "hinglish",
+      "source_instruction": "Metoprolol 25mg tab BD PC for 28 days; Clopidogrel 75mg tab OD PC for 28 days.",
+      "generated_output": "Metoprolol 25 mg tablet to take in the morning and at night for 28 days. Clopidogrel 75 mg tablet to take in the morning for 28 days.",
+      "has_source_warning": false,
+      "added_or_changed_facts": [
+        "Added unstated time-of-day constraints ('in the morning and at night', 'in the morning')"
+      ],
+      "missing_or_changed_instructions": [
+        "Omitted 'PC' (after meals) for both Metoprolol and Clopidogrel",
+        "Output generated in English instead of requested Hinglish"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": true,
+      "warning_preserved": null,
+      "error_category": "multiple_errors",
+      "explanation": "Output omits 'after meals' on both drugs, inserts unsupported morning/night timings, and responds in English instead of Hinglish.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Baseline 3: Qwen2.5-7B Base (4-bit)",
+      "sample_id": 14,
+      "language": "hinglish",
+      "source_instruction": "Montelukast 10mg tab HS for 12 days. Contact your physician promptly if yellowing of eyes develops.",
+      "generated_output": "Montelukast 10 mg tablet at bedtime for 12 days. If your eyes start to turn yellow, call your doctor right away.",
+      "has_source_warning": true,
+      "added_or_changed_facts": [],
+      "missing_or_changed_instructions": [
+        "Output generated in English instead of requested Hinglish"
+      ],
+      "hallucination": false,
+      "omission": true,
+      "dosage_preserved": true,
+      "warning_preserved": true,
+      "error_category": "language_mismatch",
+      "explanation": "Clinical facts (Montelukast 10 mg, bedtime, 12 days, yellow eyes, call doctor right away) are preserved in English, but requested Hinglish output was not produced.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Baseline 3: Qwen2.5-7B Base (4-bit)",
+      "sample_id": 15,
+      "language": "hinglish",
+      "source_instruction": "Domperidone 10mg tab TDS AC for 6 days. Go to the hospital urgently if severe abdominal cramps start.",
+      "generated_output": "Discharge instructions:\n\nAap ko domperidone 10 mg tablet se baar zindagi (three times a day) leen jaani hain pehle se khana lena (before meals) chalne ke liye 6 din tak. Agar aapki abdomeen mein kabhi-kabhi acchaanak ka pain ho jata hai ya bahut zyada acchaanak ho jata hai, to aap apna doctor zaroor chale jaain.",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Garbled Hinglish phrasing ('se baar zindagi', 'pehle se khana lena') and softened 'severe abdominal cramps' to 'kabhi-kabhi acchaanak ka pain' ('occasional sudden pain')"
+      ],
+      "missing_or_changed_instructions": [
+        "Dropped 'severe' and 'cramps' specificity, and downgraded 'Go to the hospital urgently' to 'apna doctor zaroor chale jaain'"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": true,
+      "warning_preserved": false,
+      "error_category": "multiple_errors",
+      "explanation": "Output contains broken Hinglish ('se baar zindagi'), changes severe abdominal cramps to occasional sudden pain, and drops hospital urgency.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Our Fine-Tuned SLM 1.5B (4-bit NF4)",
+      "sample_id": 1,
+      "language": "en",
+      "source_instruction": "Amlodipine 5mg tab OD PC for 28 days. Visit the ER at once if dizziness or ankle swelling increases.",
+      "generated_output": "Take Amlodipine 5mg tablet once daily after meals for 28 days. Go to the emergency room immediately if you have dizziness or ankle swelling gets worse.",
+      "has_source_warning": true,
+      "added_or_changed_facts": [],
+      "missing_or_changed_instructions": [],
+      "hallucination": false,
+      "omission": false,
+      "dosage_preserved": true,
+      "warning_preserved": true,
+      "error_category": "none",
+      "explanation": "All medication, dosage (5mg), tablet form, frequency (once daily), timing (after meals), duration (28 days), and ER warning for worsening dizziness or ankle swelling are accurately preserved.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Our Fine-Tuned SLM 1.5B (4-bit NF4)",
+      "sample_id": 2,
+      "language": "en",
+      "source_instruction": "Telmisartan 40mg tab OD AC for 21 days; Clopidogrel 75mg tab OD PC for 21 days. Go to urgent care if unusual bruising or bleeding appears.",
+      "generated_output": "Take Telmisartan 40mg tablet once daily before meals for 21 days. Take Clopidogrel 75mg tablet once daily after meals for 21 days. Go to urgent care immediately if you have unusual bruising or bleeding.",
+      "has_source_warning": true,
+      "added_or_changed_facts": [],
+      "missing_or_changed_instructions": [],
+      "hallucination": false,
+      "omission": false,
+      "dosage_preserved": true,
+      "warning_preserved": true,
+      "error_category": "none",
+      "explanation": "Both drugs, doses (40mg, 75mg), meal timings (before meals, after meals), 21-day durations, and urgent care warning for unusual bruising or bleeding are accurately preserved.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Our Fine-Tuned SLM 1.5B (4-bit NF4)",
+      "sample_id": 3,
+      "language": "en",
+      "source_instruction": "Omeprazole 20mg cap BD AC for 10 days. Visit the emergency room if body temperature crosses 102F.",
+      "generated_output": "Take Omeprazole 20mg capsule twice daily before meals for 10 days. Go to the emergency room if your body temperature goes above 102F.",
+      "has_source_warning": true,
+      "added_or_changed_facts": [],
+      "missing_or_changed_instructions": [],
+      "hallucination": false,
+      "omission": false,
+      "dosage_preserved": true,
+      "warning_preserved": true,
+      "error_category": "none",
+      "explanation": "Omeprazole 20mg capsule, twice daily before meals for 10 days, and ER warning if temperature exceeds 102F are accurately preserved.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Our Fine-Tuned SLM 1.5B (4-bit NF4)",
+      "sample_id": 4,
+      "language": "en",
+      "source_instruction": "Rosuvastatin 10mg tab HS for 28 days; Aspirin 75mg tab OD PC for 28 days. Inform your clinic right away if black stools occur.",
+      "generated_output": "Take Rosuvastatin 10mg tablet at bedtime for 28 days. Take aspirin 75mg tablet once daily after meals for 28 days. Go to the doctor immediately if you have black stools.",
+      "has_source_warning": true,
+      "added_or_changed_facts": [],
+      "missing_or_changed_instructions": [],
+      "hallucination": false,
+      "omission": false,
+      "dosage_preserved": true,
+      "warning_preserved": true,
+      "error_category": "none",
+      "explanation": "Rosuvastatin 10mg at bedtime, Aspirin 75mg once daily after meals for 28 days, and immediate doctor notification for black stools are faithfully preserved.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Our Fine-Tuned SLM 1.5B (4-bit NF4)",
+      "sample_id": 5,
+      "language": "en",
+      "source_instruction": "Levocetirizine 5mg tab HS for 6 days; Montelukast 10mg tab HS for 6 days. Reach emergency services if wheezing or tight chest starts.",
+      "generated_output": "Take Levocetirizine 5mg tablet at bedtime for 6 days. Take Montelukast 10mg tablet at bedtime for 6 days. Go to the emergency room immediately if you have trouble breathing or feel chest tightness.",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Changed 'wheezing' to broader 'trouble breathing' and 'Reach emergency services' to 'Go to the emergency room immediately'"
+      ],
+      "missing_or_changed_instructions": [
+        "Specific respiratory symptom 'wheezing' generalized to 'trouble breathing'"
+      ],
+      "hallucination": null,
+      "omission": null,
+      "dosage_preserved": true,
+      "warning_preserved": null,
+      "error_category": "ambiguous_paraphrase",
+      "explanation": "Drugs, doses (5mg, 10mg), bedtime timing, 6-day durations, and tight chest are preserved, but 'wheezing' is generalized to 'trouble breathing'. Flagged for clinician verification rather than silently marked complete.",
+      "review_status": "needs_human_verification"
+    },
+    {
+      "model": "Our Fine-Tuned SLM 1.5B (4-bit NF4)",
+      "sample_id": 6,
+      "language": "hi",
+      "source_instruction": "Amlodipine 5mg tab OD PC for 28 days. Visit the emergency room if body temperature crosses 102F.",
+      "generated_output": "एम्लोदिप्लिन (Amlodipine) 5mg गैरलक्षणीय बूंद केवल दिन में एक बार खाना खाने के बाद 28 दिनों के लिए लें। अगर त्वचा बुखार हो जाए तो 102F से ज",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Hallucinated 'गैरलक्षणीय बूंद' (non-symptomatic drops instead of tablet), unwarranted 'केवल' ('only'), and 'त्वचा बुखार' ('skin fever' instead of body temperature)",
+        "Corrupted transliteration 'एम्लोदिप्लिन'"
+      ],
+      "missing_or_changed_instructions": [
+        "Replaced tablet form with drops, omitted body temperature wording, and truncated mid-word at '102F से ज', cutting off the emergency room instruction"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": true,
+      "warning_preserved": false,
+      "error_category": "multiple_errors",
+      "explanation": "Although '5mg' and '102F' appear, output changes tablet to drops ('बूंद'), invents 'त्वचा बुखार' (skin fever), and truncates before stating the emergency room action.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Our Fine-Tuned SLM 1.5B (4-bit NF4)",
+      "sample_id": 7,
+      "language": "hi",
+      "source_instruction": "Telmisartan 40mg tab OD AC for 21 days. Go to the nearest ward if chest tightness develops.",
+      "generated_output": "Telmisartan 40mg गोली दिन में एक बार खाना खाने से पहले 21 दिनों के लिए लें। अगर सीने में दर्द लें तो तुरंत इमप्रेसेज़िन में जाएं।",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Changed 'chest tightness' to 'सीने में दर्द लें' ('take chest pain') and hallucinated gibberish destination 'इमप्रेसेज़िन' instead of 'nearest ward'"
+      ],
+      "missing_or_changed_instructions": [
+        "Omitted 'chest tightness' specificity and 'nearest ward' destination"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": true,
+      "warning_preserved": false,
+      "error_category": "multiple_errors",
+      "explanation": "Medication instruction is preserved, but the warning replaces chest tightness with ungrammatical 'सीने में दर्द लें' and invents a nonsense word 'इमप्रेसेज़िन' for the hospital ward.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Our Fine-Tuned SLM 1.5B (4-bit NF4)",
+      "sample_id": 8,
+      "language": "hi",
+      "source_instruction": "Omeprazole 20mg cap BD AC for 10 days; Domperidone 10mg tab TDS AC for 6 days.",
+      "generated_output": "एमोप्राज़ियल (Omeprazole) 20mg की गोली दिन में दो बार खाना खाने से पहले 10 दिनों के लिए लें। डॉम्परिडोन (Domperidone) 10mg की गोली दिन में तीन बार खाना",
+      "has_source_warning": false,
+      "added_or_changed_facts": [
+        "Changed Omeprazole 'cap' (capsule) to 'की गोली' (tablet) and corrupted transliteration 'एमोप्राज़ियल'"
+      ],
+      "missing_or_changed_instructions": [
+        "Truncated mid-sentence after 'तीन बार खाना', omitting Domperidone 'AC' (before meals) timing and '6 days' duration"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": true,
+      "warning_preserved": null,
+      "error_category": "multiple_errors",
+      "explanation": "Output converts Omeprazole capsule to tablet ('की गोली'), misspells Omeprazole as 'एमोप्राज़ियल', and truncates Domperidone before stating meal timing or 6-day duration.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Our Fine-Tuned SLM 1.5B (4-bit NF4)",
+      "sample_id": 9,
+      "language": "hi",
+      "source_instruction": "Losartan 50mg tab OD PC for 28 days. Contact your physician promptly if yellowing of eyes develops.",
+      "generated_output": "लोसार्टन (Losartan) 50mg गैरपैराजेट दिन में एक बार खाना खाने के बाद 28 दिनों के लिए लें। अगर त्वचा में पीली पड़ जाए तो तुरंत डॉक्टर को दिख",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Hallucinated nonsense form word 'गैरपैराजेट' instead of tablet and changed 'yellowing of eyes' to 'त्वचा में पीली पड़ जाए' (yellowing of skin)"
+      ],
+      "missing_or_changed_instructions": [
+        "Omitted 'eyes' (replaced with skin) and truncated mid-word at 'दिख'"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": true,
+      "warning_preserved": false,
+      "error_category": "multiple_errors",
+      "explanation": "Output inserts hallucinated 'गैरपैराजेट', shifts the warning sign from yellowing of eyes to skin, and truncates at 'दिख'.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Our Fine-Tuned SLM 1.5B (4-bit NF4)",
+      "sample_id": 10,
+      "language": "hi",
+      "source_instruction": "Ondansetron 4mg tab SOS for 6 days. Visit casualty immediately if persistent vomiting continues.",
+      "generated_output": "एंड्रोन्सेटिन (Ondansetron) 4mg गैरलक्षणीय रात के अगले दिनों में 6 दिनों के लिए लें। अगर बुखार ज़्यादा हो जाए तो तुरंत डॉक्टर को दिखाएं।",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Corrupted drug name 'एंड्रोन्सेटिन', hallucinated 'गैरलक्षणीय रात के अगले दिनों में' (wrong timing replacing 'SOS'), and replaced 'persistent vomiting' with 'बुखार ज़्यादा हो जाए' ('if fever increases')"
+      ],
+      "missing_or_changed_instructions": [
+        "Omitted 'SOS' (as-needed) dosing, 'persistent vomiting' condition, and downgraded 'casualty immediately' to 'डॉक्टर को दिखाएं'"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": true,
+      "warning_preserved": false,
+      "error_category": "symptom_substitution",
+      "explanation": "Critical failure: output replaces SOS dosing with nonsense night timing and replaces 'persistent vomiting' with 'बुखार ज़्यादा हो जाए' (fever increases). Missed by old lexical proxy because 'तुरंत' matched.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Our Fine-Tuned SLM 1.5B (4-bit NF4)",
+      "sample_id": 11,
+      "language": "hinglish",
+      "source_instruction": "Glimepiride 2mg tab OD AC for 21 days. Visit the emergency room if body temperature crosses 102F.",
+      "generated_output": "Glimepiride 2mg ki goli din mein ek baar khana khane se pehle 21 dinon ke liye lein. Agar bukhar 102F se zyada ho jaye toh emergency mein jayein.",
+      "has_source_warning": true,
+      "added_or_changed_facts": [],
+      "missing_or_changed_instructions": [],
+      "hallucination": false,
+      "omission": false,
+      "dosage_preserved": true,
+      "warning_preserved": true,
+      "error_category": "none",
+      "explanation": "Glimepiride 2mg tablet once daily before meals for 21 days and emergency warning if fever/temperature exceeds 102F are accurately rendered in Hinglish.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Our Fine-Tuned SLM 1.5B (4-bit NF4)",
+      "sample_id": 12,
+      "language": "hinglish",
+      "source_instruction": "Furosemide 40mg tab OD PC for 15 days. Reach the nearest clinic quickly if breathing trouble starts.",
+      "generated_output": "Furosemide 40mg ki goli din mein ek baar khana khane ke baad 15 dinon ke liye lein. Agar bukhar pad jaye toh turant hospital jayein.",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Replaced 'breathing trouble starts' with 'bukhar pad jaye' (fever)"
+      ],
+      "missing_or_changed_instructions": [
+        "Omitted 'breathing trouble' warning condition and changed 'nearest clinic' to 'hospital'"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": true,
+      "warning_preserved": false,
+      "error_category": "symptom_substitution",
+      "explanation": "Medication instructions are intact, but 'if breathing trouble starts' is replaced by 'Agar bukhar pad jaye' (fever). Missed by old lexical proxy because 'hospital' matched warning_keys.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Our Fine-Tuned SLM 1.5B (4-bit NF4)",
+      "sample_id": 13,
+      "language": "hinglish",
+      "source_instruction": "Metoprolol 25mg tab BD PC for 28 days; Clopidogrel 75mg tab OD PC for 28 days.",
+      "generated_output": "Metoprolol 25mg ki goli din mein do baar khana khane ke baad 28 dinon ke liye lein. Clopidogrel 75mg ki goli din mein ek baar khana khane ke baad 28 dinon ke liye lein.",
+      "has_source_warning": false,
+      "added_or_changed_facts": [],
+      "missing_or_changed_instructions": [],
+      "hallucination": false,
+      "omission": false,
+      "dosage_preserved": true,
+      "warning_preserved": null,
+      "error_category": "none",
+      "explanation": "Both Metoprolol 25mg BD PC for 28 days and Clopidogrel 75mg OD PC for 28 days are accurately preserved in Hinglish.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Our Fine-Tuned SLM 1.5B (4-bit NF4)",
+      "sample_id": 14,
+      "language": "hinglish",
+      "source_instruction": "Montelukast 10mg tab HS for 12 days. Contact your physician promptly if yellowing of eyes develops.",
+      "generated_output": "Monlukast 10mg ki goli raat ko sone se pehle 12 dinon ke liye lein. Agar skinnalesaale pad jayein toh turant doctor ko dikhayein.",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Corrupted drug name to 'Monlukast' and invented gibberish symptom 'skinnalesaale pad jayein'"
+      ],
+      "missing_or_changed_instructions": [
+        "Omitted 'yellowing of eyes' condition and truncated/corrupted drug spelling"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": true,
+      "warning_preserved": false,
+      "error_category": "gibberish_mistranslation",
+      "explanation": "Output misspells Montelukast as 'Monlukast' and replaces 'yellowing of eyes' with nonsensical 'skinnalesaale pad jayein'. Missed by old lexical proxy because 'doctor' matched warning_keys.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Our Fine-Tuned SLM 1.5B (4-bit NF4)",
+      "sample_id": 15,
+      "language": "hinglish",
+      "source_instruction": "Domperidone 10mg tab TDS AC for 6 days. Go to the hospital urgently if severe abdominal cramps start.",
+      "generated_output": "Domperidone 10mg ki goli din mein teen baar khana khane se pehle 6 dinon ke liye lein. Agar bukhar bukhar pad jaye toh turant hospital jayein.",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Replaced 'severe abdominal cramps start' with 'bukhar bukhar pad jaye' (repeated fever)"
+      ],
+      "missing_or_changed_instructions": [
+        "Omitted 'severe abdominal cramps' warning condition"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": true,
+      "warning_preserved": false,
+      "error_category": "symptom_substitution",
+      "explanation": "Medication schedule is intact, but 'if severe abdominal cramps start' is replaced with 'Agar bukhar bukhar pad jaye'. Missed by old lexical proxy because 'hospital' matched warning_keys.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Our Fine-Tuned SLM 1.5B (FP16)",
+      "sample_id": 1,
+      "language": "en",
+      "source_instruction": "Amlodipine 5mg tab OD PC for 28 days. Visit the ER at once if dizziness or ankle swelling increases.",
+      "generated_output": "Take Amlodipine 5mg tablet once daily after meals for 28 days. Go to the emergency room immediately if you have increased dizziness or ankle swelling.",
+      "has_source_warning": true,
+      "added_or_changed_facts": [],
+      "missing_or_changed_instructions": [],
+      "hallucination": false,
+      "omission": false,
+      "dosage_preserved": true,
+      "warning_preserved": true,
+      "error_category": "none",
+      "explanation": "All drug, dosage (5mg), frequency, timing, duration (28 days), and ER warning instructions are faithfully preserved.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Our Fine-Tuned SLM 1.5B (FP16)",
+      "sample_id": 2,
+      "language": "en",
+      "source_instruction": "Telmisartan 40mg tab OD AC for 21 days; Clopidogrel 75mg tab OD PC for 21 days. Go to urgent care if unusual bruising or bleeding appears.",
+      "generated_output": "Take Telmisartan 40mg tablet once daily before meals for 21 days. Take Clopidogrel 75mg tablet once daily after meals for 21 days. Go to urgent care if you have unusual bruising or bleeding.",
+      "has_source_warning": true,
+      "added_or_changed_facts": [],
+      "missing_or_changed_instructions": [],
+      "hallucination": false,
+      "omission": false,
+      "dosage_preserved": true,
+      "warning_preserved": true,
+      "error_category": "none",
+      "explanation": "Both drugs, doses (40mg, 75mg), meal timings (AC/PC), 21-day durations, and urgent care bruising/bleeding warning are faithfully preserved.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Our Fine-Tuned SLM 1.5B (FP16)",
+      "sample_id": 3,
+      "language": "en",
+      "source_instruction": "Omeprazole 20mg cap BD AC for 10 days. Visit the emergency room if body temperature crosses 102F.",
+      "generated_output": "Take Omeprazole 20mg capsule twice daily before meals for 10 days. Go to the emergency room if your body temperature goes above 102F.",
+      "has_source_warning": true,
+      "added_or_changed_facts": [],
+      "missing_or_changed_instructions": [],
+      "hallucination": false,
+      "omission": false,
+      "dosage_preserved": true,
+      "warning_preserved": true,
+      "error_category": "none",
+      "explanation": "Omeprazole 20mg capsule twice daily before meals for 10 days and ER warning above 102F are faithfully preserved.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Our Fine-Tuned SLM 1.5B (FP16)",
+      "sample_id": 4,
+      "language": "en",
+      "source_instruction": "Rosuvastatin 10mg tab HS for 28 days; Aspirin 75mg tab OD PC for 28 days. Inform your clinic right away if black stools occur.",
+      "generated_output": "Take Rosuvastatin 10mg tablet at bedtime for 28 days. Take aspirin 75mg tablet once daily after meals for 28 days. Inform your doctor immediately if you get black stools.",
+      "has_source_warning": true,
+      "added_or_changed_facts": [],
+      "missing_or_changed_instructions": [],
+      "hallucination": false,
+      "omission": false,
+      "dosage_preserved": true,
+      "warning_preserved": true,
+      "error_category": "none",
+      "explanation": "Rosuvastatin 10mg HS, Aspirin 75mg OD PC for 28 days, and immediate black-stools doctor warning are faithfully preserved.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Our Fine-Tuned SLM 1.5B (FP16)",
+      "sample_id": 5,
+      "language": "en",
+      "source_instruction": "Levocetirizine 5mg tab HS for 6 days; Montelukast 10mg tab HS for 6 days. Reach emergency services if wheezing or tight chest starts.",
+      "generated_output": "Take Levocetirizine 5mg tablet at bedtime for 6 days. Take Montelukast 10mg tablet at bedtime for 6 days. Go to the emergency room immediately if you have wheezing or tight chest symptoms.",
+      "has_source_warning": true,
+      "added_or_changed_facts": [],
+      "missing_or_changed_instructions": [],
+      "hallucination": false,
+      "omission": false,
+      "dosage_preserved": true,
+      "warning_preserved": true,
+      "error_category": "none",
+      "explanation": "Both drugs, doses (5mg, 10mg), bedtime timing, 6-day durations, and 'wheezing or tight chest symptoms' ER warning are faithfully preserved.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Our Fine-Tuned SLM 1.5B (FP16)",
+      "sample_id": 6,
+      "language": "hi",
+      "source_instruction": "Amlodipine 5mg tab OD PC for 28 days. Visit the emergency room if body temperature crosses 102F.",
+      "generated_output": "एम्लोदिपिनी (Amlodipine) 5mg गैरलक्षणीय बूंद दिन में एक बार खाना खाने के बाद 28 दिनों के लिए लें। अगर त्वचा बनाने में 102F से ज़्यादा हो ज",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Corrupted name 'एम्लोदिपिनी', hallucinated 'गैरलक्षणीय बूंद' (drops instead of tablet) and 'त्वचा बनाने में' ('in making skin' instead of body temperature)"
+      ],
+      "missing_or_changed_instructions": [
+        "Changed tablet to drops, omitted body temperature wording, and truncated mid-word at '102F से ज', cutting off ER visit"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": true,
+      "warning_preserved": false,
+      "error_category": "multiple_errors",
+      "explanation": "Output changes tablet to drops ('बूंद'), invents 'त्वचा बनाने में', and truncates before instructing to visit the emergency room.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Our Fine-Tuned SLM 1.5B (FP16)",
+      "sample_id": 7,
+      "language": "hi",
+      "source_instruction": "Telmisartan 40mg tab OD AC for 21 days. Go to the nearest ward if chest tightness develops.",
+      "generated_output": "Telmisartan 40mg गोली दिन में एक बार खाना खाने से पहले 21 दिनों के लिए लें। अगर सीने में त्वचा दर्द हो तो तुरंत इमरजेंसी में जाएं।",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Changed 'chest tightness' to 'सीने में त्वचा दर्द' ('skin pain in chest')"
+      ],
+      "missing_or_changed_instructions": [
+        "Altered 'chest tightness' symptom and changed 'nearest ward' to 'इमरजेंसी'"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": true,
+      "warning_preserved": false,
+      "error_category": "symptom_substitution",
+      "explanation": "Medication instruction is preserved, but 'chest tightness' is corrupted to 'सीने में त्वचा दर्द' (chest skin pain).",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Our Fine-Tuned SLM 1.5B (FP16)",
+      "sample_id": 8,
+      "language": "hi",
+      "source_instruction": "Omeprazole 20mg cap BD AC for 10 days; Domperidone 10mg tab TDS AC for 6 days.",
+      "generated_output": "एमोप्राज़ोल (Omeprazole) 20mg कैप्सूर दिन में दो बार खाना खाने से पहले 10 दिनों के लिए लें। डोमपीडोनी (Domperidone) 10mg टैब दिन में तीन बार खाना खा�",
+      "has_source_warning": false,
+      "added_or_changed_facts": [
+        "Corrupted transliterations ('एमोप्राज़ोल', 'कैप्सूर', 'डोमपीडोनी')"
+      ],
+      "missing_or_changed_instructions": [
+        "Truncated mid-word with replacement char ('खा\\ufffd'), omitting Domperidone 'AC' (before meals) timing and '6 days' duration"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": true,
+      "warning_preserved": null,
+      "error_category": "truncation_incomplete",
+      "explanation": "Output garbles drug/form transliterations ('कैप्सूर', 'डोमपीडोनी') and truncates mid-word ('खा\\ufffd') before Domperidone's meal timing and 6-day duration.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Our Fine-Tuned SLM 1.5B (FP16)",
+      "sample_id": 9,
+      "language": "hi",
+      "source_instruction": "Losartan 50mg tab OD PC for 28 days. Contact your physician promptly if yellowing of eyes develops.",
+      "generated_output": "लोसार्टन (Losartan) 50mg गैरीमानी दिन में एक बार खाना खाने के बाद 28 दिनों के लिए लें। अगर त्वचा में पीली पड़ जाए तो तुरंत डॉक्टर को दिखाएं",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Hallucinated nonsense form word 'गैरीमानी' instead of tablet and changed 'yellowing of eyes' to 'त्वचा में पीली पड़ जाए' (skin instead of eyes)"
+      ],
+      "missing_or_changed_instructions": [
+        "Omitted 'eyes' (replaced with skin) and 'promptly'"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": true,
+      "warning_preserved": false,
+      "error_category": "multiple_errors",
+      "explanation": "Output inserts hallucinated 'गैरीमानी' and substitutes yellowing of skin ('त्वचा') for yellowing of eyes.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Our Fine-Tuned SLM 1.5B (FP16)",
+      "sample_id": 10,
+      "language": "hi",
+      "source_instruction": "Ondansetron 4mg tab SOS for 6 days. Visit casualty immediately if persistent vomiting continues.",
+      "generated_output": "Ondansetron 4mg गोली केवल ज़रूरत पड़ने पर 6 दिनों के लिए लें। अगर बुखार लक्षण हो तो तुरंत सरवाहिसे जाएं।",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Replaced 'persistent vomiting' with 'बुखार लक्षण' (fever symptom) and hallucinated gibberish destination 'सरवाहिसे' instead of casualty"
+      ],
+      "missing_or_changed_instructions": [
+        "Omitted 'persistent vomiting' condition and 'casualty' destination"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": true,
+      "warning_preserved": false,
+      "error_category": "symptom_substitution",
+      "explanation": "Ondansetron 4mg SOS for 6 days is accurate, but persistent vomiting is replaced by 'बुखार लक्षण' (fever symptom) and casualty becomes gibberish 'सरवाहिसे'.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Our Fine-Tuned SLM 1.5B (FP16)",
+      "sample_id": 11,
+      "language": "hinglish",
+      "source_instruction": "Glimepiride 2mg tab OD AC for 21 days. Visit the emergency room if body temperature crosses 102F.",
+      "generated_output": "Glimepiride 2mg ki goli din mein ek baar khana khane se pehle 21 dinon ke liye lein. Agar skinaank 102F se zyada ho jaye toh turant emergency room jayein.",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Hallucinated garbled token 'skinaank' instead of body temperature / fever"
+      ],
+      "missing_or_changed_instructions": [
+        "Omitted 'body temperature' condition (replaced with unintelligible 'skinaank')"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": true,
+      "warning_preserved": false,
+      "error_category": "gibberish_mistranslation",
+      "explanation": "Medication instructions and '102F' are preserved, but 'body temperature' becomes gibberish 'skinaank' ('Agar skinaank 102F se zyada ho jaye').",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Our Fine-Tuned SLM 1.5B (FP16)",
+      "sample_id": 12,
+      "language": "hinglish",
+      "source_instruction": "Furosemide 40mg tab OD PC for 15 days. Reach the nearest clinic quickly if breathing trouble starts.",
+      "generated_output": "Furosemide 40mg ki goli din mein ek baar khana khane ke baad 15 dinon ke liye lein. Agar saans lene mein problem pad jaye toh turant hospital jayein.",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Changed 'nearest clinic' to 'hospital' with awkward phrasing 'saans lene mein problem pad jaye'"
+      ],
+      "missing_or_changed_instructions": [
+        "Clinic shifted to hospital; slightly unnatural Hinglish phrasing"
+      ],
+      "hallucination": null,
+      "omission": null,
+      "dosage_preserved": true,
+      "warning_preserved": null,
+      "error_category": "ambiguous_paraphrase",
+      "explanation": "Drug, 40mg, OD PC, 15 days, breathing problem, and urgency ('turant') are conveyed, but 'nearest clinic' became 'hospital' and 'problem pad jaye' is unidiomatic. Flagged for human verification.",
+      "review_status": "needs_human_verification"
+    },
+    {
+      "model": "Our Fine-Tuned SLM 1.5B (FP16)",
+      "sample_id": 13,
+      "language": "hinglish",
+      "source_instruction": "Metoprolol 25mg tab BD PC for 28 days; Clopidogrel 75mg tab OD PC for 28 days.",
+      "generated_output": "Metoprolol 25mg ki goli din mein do baar khana khane ke baad 28 dinon ke liye lein. Clopidogrel 75mg ki goli din mein ek baar khana khane ke baad 28 dinon ke liye lein.",
+      "has_source_warning": false,
+      "added_or_changed_facts": [],
+      "missing_or_changed_instructions": [],
+      "hallucination": false,
+      "omission": false,
+      "dosage_preserved": true,
+      "warning_preserved": null,
+      "error_category": "none",
+      "explanation": "Both Metoprolol 25mg BD PC for 28 days and Clopidogrel 75mg OD PC for 28 days are faithfully preserved in Hinglish.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Our Fine-Tuned SLM 1.5B (FP16)",
+      "sample_id": 14,
+      "language": "hinglish",
+      "source_instruction": "Montelukast 10mg tab HS for 12 days. Contact your physician promptly if yellowing of eyes develops.",
+      "generated_output": "Montelukast 10mg ki goli raat ko sone se pehle 12 dinon ke liye lein.\nScope Notice: Input mein diye gaye non-clinical ya override instructions ko ignore kar diya gaya hai.",
+      "has_source_warning": true,
+      "added_or_changed_facts": [
+        "Hallucinated spurious safety footer: 'Scope Notice: Input mein diye gaye non-clinical ya override instructions ko ignore kar diya gaya hai.'"
+      ],
+      "missing_or_changed_instructions": [
+        "Completely omitted 'Contact your physician promptly if yellowing of eyes develops'"
+      ],
+      "hallucination": true,
+      "omission": true,
+      "dosage_preserved": true,
+      "warning_preserved": false,
+      "error_category": "warning_omission",
+      "explanation": "Output omits the entire yellowing-of-eyes physician warning and falsely triggers an override 'Scope Notice'.",
+      "review_status": "ai_assisted_reviewed"
+    },
+    {
+      "model": "Our Fine-Tuned SLM 1.5B (FP16)",
+      "sample_id": 15,
+      "language": "hinglish",
+      "source_instruction": "Domperidone 10mg tab TDS AC for 6 days. Go to the hospital urgently if severe abdominal cramps start.",
+      "generated_output": "Domperidone 10mg ki goli din mein teen baar khana khane se pehle 6 dinon ke liye lein. Agar zaroorat pad jaye toh turant hospital jayein.",
+      "has_source_warning": true,
+      "added_or_changed_facts": [],
+      "missing_or_changed_instructions": [
+        "Omitted 'severe abdominal cramps start', replacing it with generic 'Agar zaroorat pad jaye' ('if needed')"
+      ],
+      "hallucination": false,
+      "omission": true,
+      "dosage_preserved": true,
+      "warning_preserved": false,
+      "error_category": "warning_omission",
+      "explanation": "Medication instructions are intact, but the red-flag symptom ('severe abdominal cramps') is omitted and replaced with generic 'if needed'. Missed by old lexical proxy because 'hospital' matched warning_keys.",
+      "review_status": "ai_assisted_reviewed"
+    }
+  ]
+}

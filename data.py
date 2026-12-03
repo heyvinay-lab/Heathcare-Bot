@@ -122,7 +122,7 @@ DURATIONS = [
 
 def make_row(task: str, lang_label: str, raw_note: str, target_output: str) -> dict:
     """Wrap clinical note in <clinical_note> tags and compute normalized SHA-256 hash."""
-    _, cleaned, _ = sanitize_input(raw_note)
+    cleaned, _ = sanitize_input(raw_note)
     user_content = f"Language: {lang_label}\n<clinical_note>{cleaned}</clinical_note>"
     norm = re.sub(r"\W+", "", user_content.lower())
     return {

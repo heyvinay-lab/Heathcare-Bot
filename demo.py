@@ -169,7 +169,7 @@ def load_slm(offline: bool = False):
 
 
 def print_cli_result(title: str, prompt: str, res: dict):
-    status = "FLAGGED FOR CLINICIAN REVIEW" if res["review_required"] else "AUTO-CHECK PASSED (VERIFY WITH CLINICIAN)"
+    status = "FLAGGED FOR CLINICIAN REVIEW" if res["review_required"] else "Automated Checks Passed — Clinician Review Required"
     flags_str = ", ".join(res["flags"]) if res["flags"] else "None"
     print("\n" + "-" * 72)
     if title:
@@ -194,7 +194,7 @@ def _format_status_badge(res: dict, backend: str) -> str:
     elif res.get("review_required"):
         badge = "FLAGGED FOR CLINICIAN REVIEW"
     else:
-        badge = "AUTO-CHECK PASSED (VERIFY WITH CLINICIAN)"
+        badge = "Automated Checks Passed — Clinician Review Required"
 
     return (
         f"### Safety & Telemetry\n"
