@@ -128,5 +128,12 @@ A non-fatal PEFT configuration compatibility warning was observed but did not pr
 
 ---
 
+## Licenses & Data Attribution
+- **Base Model:** [`Qwen/Qwen2.5-1.5B-Instruct`](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct) — **Apache 2.0 License** (attribution retained; QLoRA adapter derivatives in `healthcare_slm_adapter/`).
+- **MeDAL Dataset Subset (`data/`):** Derived from [`McGill-NLP/medal`](https://huggingface.co/datasets/McGill-NLP/medal) (PubMed abstracts) — **CC BY 4.0** (modified by wrapping target abbreviations with `[ABBR]` markers and formatting into chat JSONL splits).
+- **Synthetic Clinical Corpus & Vignettes (`data.py`, `indian_clinical_100.jsonl`):** Newly authored synthetic data referencing public clinical terminology (zero real patient records).
+
+---
+
 ## Safety Disclaimer
 This software is an **offline clinical documentation aid** built solely for context-aware abbreviation expansion and clinician-written discharge simplification. It is **not** a medical device or Clinical Decision Support System (CDSS), does not diagnose, prescribe, check drug interactions, or calculate doses, and **requires qualified clinician verification before any patient release**, especially for Hindi and Hinglish outputs.

@@ -1,18 +1,41 @@
+# Python caches & build artifacts
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+build/
+dist/
+*.egg-info/
+
+# Environments & IDEs
 .venv/
 venv/
+.vscode/
 .gradio/
+
+# Checkpoints, logs & temporary files
 checkpoints/
 *_audit*.jsonl
 audit_log.jsonl
+*.log
+*.tmp
+*.bak
+*.orig
 *.tar.gz
 *.zip
+
+# OS metadata
 .DS_Store
 Thumbs.db
 
-.vscode/
-
-.vscode/
-
-.vscode/
+# Credentials & secrets (keep tokenizer.json / tokenizer_config.json unignored)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+secrets.json
+secrets.yaml
+credentials.json
+.hf_token
+hf_token.txt
