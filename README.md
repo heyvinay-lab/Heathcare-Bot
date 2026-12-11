@@ -2,6 +2,17 @@
 
 An offline, DPDP-aware clinical Small Language Model (**`Qwen/Qwen2.5-1.5B-Instruct`** + 4-bit NF4 QLoRA) engineered for Indian healthcare workflows. It expands clinical abbreviations in context and rewrites clinician-written discharge instructions into **English**, **Hindi**, or **Hinglish** using **`1.39 GB` peak 4-bit inference VRAM** (`< 8 GB` ceiling), paired with a 5-tier safety guardrail layer, stateless per-turn chat isolation, and **mandatory clinician review on every output**.
 
+
+## Quick Demo — Interview Access
+
+[![Open in Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/code/drivekaggele/heathcare-bot/)
+
+- **[Open the Kaggle demo notebook](https://www.kaggle.com/code/drivekaggele/heathcare-bot/)** — select a T4 GPU and run the notebook cells in order.
+- **[100 sample prompts](./SAMPLE_PROMPTS.md)** — copy any input to test the model and its guardrails.
+- **[Source notebook](./notebook_demo.ipynb)** — inspect the implementation directly on GitHub.
+
+Initial setup and model caching may require internet access. All clinical outputs require clinician verification.
+
 ---
 
 ## Corrected Evaluation Summary (Safety & Clinical Fidelity First)
